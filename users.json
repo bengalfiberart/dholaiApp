@@ -1,0 +1,69 @@
+[
+  {
+    "userId": "01711041131",
+    "name": "করিম আহমেদ",
+    "phone": "01711041131",
+    "email": "karim@example.com",
+    "password": "pass123",
+    "address": "ধানমন্ডি, ঢাকা",
+    "avatar": "👨",
+    "joinedDate": "2024-01-01T00:00:00Z",
+    "totalOrders": 15,
+    "totalSpent": 2500,
+    "accountStatus": "active",
+    "favoriteServices": ["wash", "iron"],
+    "loyaltyPoints": 250,
+    "membershipTier": "gold",
+    "preferences": {
+      "notifications": true,
+      "emailUpdates": true,
+      "preferredPickupTime": "08:00-10:00"
+    },
+    "orderHistory": [
+      {
+        "orderId": "STR-0001",
+        "date": "2024-01-01T10:00:00Z",
+        "amount": 500,
+        "status": "delivered",
+        "reviewed": true
+      },
+      {
+        "orderId": "STR-0002",
+        "date": "2024-01-15T14:00:00Z",
+        "amount": 750,
+        "status": "delivered",
+        "reviewed": false
+      }
+    ]
+  },
+  {
+    "userId": "01812345678",
+    "name": "ফাতিমা বেগম",
+    "phone": "01812345678",
+    "email": "fatima@example.com",
+    "password": "secure456",
+    "address": "গুলশান, ঢাকা",
+    "avatar": "👩",
+    "joinedDate": "2024-01-02T00:00:00Z",
+    "totalOrders": 8,
+    "totalSpent": 1200,
+    "accountStatus": "active",
+    "favoriteServices": ["dry", "wash"],
+    "loyaltyPoints": 120,
+    "membershipTier": "silver",
+    "preferences": {
+      "notifications": true,
+      "emailUpdates": false,
+      "preferredPickupTime": "17:00-19:00"
+    },
+    "orderHistory": [
+      {
+        "orderId": "STR-0002",
+        "date": "2024-01-02T14:30:00Z",
+        "amount": 600,
+        "status": "delivered",
+        "reviewed": true
+      }
+    ]
+  }
+]

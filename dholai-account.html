@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>আমার অ্যাকাউন্ট – ধোলাই</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --p: #0369a1;
+      --pl: #0ea5e9;
+      --pxl: #e0f2fe;
+      --g: #10b981;
+      --gl: #d1fae5;
+      --o: #f59e0b;
+      --r: #dc2626;
+      --gr: #64748b;
+      --lgr: #f1f5f9;
+      --bd: #e2e8f0;
+      --bg: #f0f9ff;
+      --txt: #0f172a;
+      --sh: 0 2px 12px rgba(0,0,0,.07);
+      --rad: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      min-height: 100vh;
+      font-size: 14px;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; font-size: 14px; }
+    input, textarea, select { font-family: inherit; font-size: 14px; }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--p), var(--pl));
+      color: white;
+      padding: 20px;
+      box-shadow: var(--sh);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .logout-btn {
+      background: rgba(255,255,255,.2);
+      color: white;
+      border: 1px solid rgba(255,255,255,.3);
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all .3s;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255,255,255,.3);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Tabs */
+    .tab-nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--bd);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      padding: 12px 20px;
+      background: transparent;
+      border: none;
+      color: var(--gr);
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: color .3s;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--p);
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--p);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Profile Section */
+    .profile-card {
+      background: white;
+      padding: 24px;
+      border-radius: var(--rad);
+      box-shadow: var(--sh);
+      margin-bottom: 20px;
+    }
+
+    .profile-header {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .avatar {
+      font-size: 64px;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--pxl);
+      border-radius: 50%;
+    }
+
+    .profile-info h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .profile-info p {
+      color: var(--gr);
+      margin: 4px 0;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--pxl);
+      padding: 16px;
+      border-radius: var(--rad);
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--p);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--gr);
+      margin-top: 8px;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: var(--txt);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      font-family: inherit;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .3s;
+    }
+
+    .btn-primary {
+      background: var(--p);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #0284c7;
+    }
+
+    .btn-secondary {
+      background: var(--lgr);
+      color: var(--txt);
+      border: 1px solid var(--bd);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bd);
+    }
+
+    .btn-danger {
+      background: var(--r);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .btn-success {
+      background: var(--g);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #059669;
+    }
+
+    /* Orders List */
+    .orders-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .order-card {
+      background: white;
+      padding: 16px;
+      border-radius: var(--rad);
+      border-left: 4px solid var(--p);
+      box-shadow: var(--sh);
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .order-id {
+      font-weight: 700;
+      color: var(--p);
+    }
+
+    .order-date {
+      color: var(--gr);
+      font-size: 12px;
+    }
+
+    .order-amount {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--g);
+    }
+
+    .order-status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-delivered {
+      background: var(--gl);
+      color: var(--g);
+    }
+
+    .status-pending {
+      background: var(--ol);
+      color: var(--o);
+    }
+
+    .review-link {
+      color: var(--p);
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .review-link:hover {
+      color: #0284c7;
+    }
+
+    /* Reviews */
+    .reviews-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .review-card {
+      background: white;
+      padding: 16px;
+      border-radius: var(--rad);
+      box-shadow: var(--sh);
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .stars {
+      color: var(--o);
+      font-size: 16px;
+      letter-spacing: 2px;
+    }
+
+    .review-date {
+      color: var(--gr);
+      font-size: 12px;
+    }
+
+    .review-text {
+      color: var(--txt);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .review-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--gr);
+    }
+
+    .helpful-btn {
+      background: var(--pxl);
+      border: 1px solid var(--bd);
+      padding: 4px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--p);
+      font-weight: 600;
+    }
+
+    .helpful-btn:hover {
+      background: var(--pl);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: var(--rad);
+      padding: 24px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--gr);
+    }
+
+    .rating-selector {
+      display: flex;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .star-btn {
+      font-size: 32px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      opacity: .3;
+      transition: opacity .3s;
+    }
+
+    .star-btn:hover,
+    .star-btn.selected {
+      opacity: 1;
+    }
+
+    /* Alert */
+    .alert {
+      padding: 12px 16px;
+      border-radius: var(--rad);
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: var(--gl);
+      color: var(--g);
+      border: 1px solid var(--g);
+    }
+
+    .alert-error {
+      background: var(--rl);
+      color: var(--r);
+      border: 1px solid var(--r);
+    }
+
+    .alert-info {
+      background: var(--pxl);
+      color: var(--p);
+      border: 1px solid var(--pl);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--gr);
+    }
+
+    .empty-state-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .profile-header {
+        flex-direction: column;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-content">
+      <div>
+        <h1>আমার অ্যাকাউন্ট</h1>
+        <p id="headerWelcome">স্বাগতম গ্রাহক</p>
+      </div>
+      <button class="logout-btn" onclick="logout()">লগ আউট</button>
+    </div>
+  </div>
+
+  <!-- Alert -->
+  <div class="container" style="padding-top: 0;">
+    <div class="alert alert-success" id="successAlert"></div>
+    <div class="alert alert-error" id="errorAlert"></div>
+  </div>
+
+  <!-- Container -->
+  <div class="container">
+    
+    <!-- Tabs -->
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab('profile')">প্রোফাইল</button>
+      <button class="tab-btn" onclick="switchTab('orders')">আমার অর্ডার</button>
+      <button class="tab-btn" onclick="switchTab('reviews')">আমার রিভিউ</button>
+      <button class="tab-btn" onclick="switchTab('loyalty')">লয়ালটি পয়েন্ট</button>
+    </div>
+
+    <!-- Profile Tab -->
+    <div class="tab-content active" id="profile-tab">
+      <div class="profile-card">
+        <div class="profile-header">
+          <div class="avatar" id="profileAvatar">👤</div>
+          <div class="profile-info">
+            <h2 id="profileName">নাম</h2>
+            <p>📱 <span id="profilePhone">ফোন</span></p>
+            <p>📧 <span id="profileEmail">ইমেইল</span></p>
+            <p>📅 সদস্য হয়েছেন: <span id="profileJoined">তারিখ</span></p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="statOrders">০</div>
+            <div class="stat-label">মোট অর্ডার</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statSpent">০</div>
+            <div class="stat-label">মোট খরচ</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statPoints">০</div>
+            <div class="stat-label">লয়ালটি পয়েন্ট</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statTier">-</div>
+            <div class="stat-label">সদস্যপদ</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 24px; margin-bottom: 16px;">প্রোফাইল আপডেট করুন</h3>
+        
+        <form onsubmit="updateProfile(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>নাম</label>
+              <input type="text" id="editName" required>
+            </div>
+            <div class="form-group">
+              <label>ইমেইল</label>
+              <input type="email" id="editEmail">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>ঠিকানা</label>
+            <input type="text" id="editAddress">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>পিকআপ সময় পছন্দ</label>
+              <select id="editPickupTime">
+                <option value="08:00-10:00">সকাল ৮:০০-১০:০০</option>
+                <option value="10:00-12:00">সকাল ১০:০০-১২:০০</option>
+                <option value="14:00-16:00">দুপুর ২:০০-৪:০০</option>
+                <option value="17:00-19:00">সন্ধ্যা ৫:০০-৭:০০</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>নোটিফিকেশন</label>
+              <select id="editNotifications">
+                <option value="true">চালু</option>
+                <option value="false">বন্ধ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary">আপডেট করুন</button>
+            <button type="button" class="btn btn-secondary" onclick="switchTab('profile')">বাতিল</button>
+          </div>
+        </form>
+
+        <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--bd);">
+          <h3 style="margin-bottom: 16px;">পাসওয়ার্ড পরিবর্তন করুন</h3>
+          <form onsubmit="changePassword(event)">
+            <div class="form-group">
+              <label>পুরানো পাসওয়ার্ড</label>
+              <input type="password" id="oldPassword" required>
+            </div>
+            <div class="form-group">
+              <label>নতুন পাসওয়ার্ড</label>
+              <input type="password" id="newPassword" required>
+            </div>
+            <div class="btn-group">
+              <button type="submit" class="btn btn-primary">পরিবর্তন করুন</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders Tab -->
+    <div class="tab-content" id="orders-tab">
+      <div class="orders-list" id="ordersList">
+        <div class="empty-state">
+          <div class="empty-state-icon">📦</div>
+          <p>আপনার কোনো অর্ডার নেই</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews Tab -->
+    <div class="tab-content" id="reviews-tab">
+      <button class="btn btn-primary" style="margin-bottom: 20px;" onclick="openReviewModal(null)">নতুন রিভিউ লিখুন</button>
+      <div class="reviews-list" id="reviewsList">
+        <div class="empty-state">
+          <div class="empty-state-icon">⭐</div>
+          <p>আপনি এখনও কোনো রিভিউ লেখেননি</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loyalty Tab -->
+    <div class="tab-content" id="loyalty-tab">
+      <div class="profile-card">
+        <h2>লয়ালটি প্রোগ্রাম</h2>
+        
+        <div style="margin: 24px 0;">
+          <div style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white; padding: 20px; border-radius: var(--rad); margin-bottom: 20px;">
+            <p style="font-size: 12px; margin-bottom: 8px;">মোট পয়েন্ট</p>
+            <h2 id="loyaltyPoints" style="font-size: 36px; margin-bottom: 8px;">০</h2>
+            <p id="loyaltyTier" style="font-size: 14px;">ব্রোঞ্জ সদস্য</p>
+          </div>
+
+          <div style="background: var(--pxl); padding: 16px; border-radius: var(--rad); margin-bottom: 20px;">
+            <h3 style="margin-bottom: 16px;">সদস্যপদ স্তর</h3>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
+              <div style="padding: 12px; background: white; border-radius: 6px; text-align: center;">
+                <div style="font-size: 20px; margin-bottom: 8px;">🥉</div>
+                <p style="font-weight: 600; font-size: 12px;">ব্রোঞ্জ</p>
+                <p style="font-size: 11px; color: var(--gr);">০-৯৯ পয়েন্ট</p>
+              </div>
+              <div style="padding: 12px; background: white; border-radius: 6px; text-align: center;">
+                <div style="font-size: 20px; margin-bottom: 8px;">🥈</div>
+                <p style="font-weight: 600; font-size: 12px;">সিলভার</p>
+                <p style="font-size: 11px; color: var(--gr);">১০০-২৯৯ পয়েন্ট</p>
+              </div>
+              <div style="padding: 12px; background: white; border-radius: 6px; text-align: center;">
+                <div style="font-size: 20px; margin-bottom: 8px;">🥇</div>
+                <p style="font-weight: 600; font-size: 12px;">গোল্ড</p>
+                <p style="font-size: 11px; color: var(--gr);">৩০০-৪৯৯ পয়েন্ট</p>
+              </div>
+              <div style="padding: 12px; background: white; border-radius: 6px; text-align: center;">
+                <div style="font-size: 20px; margin-bottom: 8px;">💎</div>
+                <p style="font-weight: 600; font-size: 12px;">প্ল্যাটিনাম</p>
+                <p style="font-size: 11px; color: var(--gr);">৫০০+ পয়েন্ট</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="background: var(--gl); padding: 16px; border-radius: var(--rad);">
+            <h3 style="margin-bottom: 12px; color: var(--g);">পয়েন্ট অর্জন করুন</h3>
+            <ul style="list-style: none; color: var(--txt);">
+              <li style="margin-bottom: 8px;">✓ প্রতিটি অর্ডারে ১০ টাকায় ১ পয়েন্ট</li>
+              <li style="margin-bottom: 8px;">✓ বন্ধুকে রেফার করুন এবং বোনাস পান</li>
+              <li>✓ বিশেষ ইভেন্টে অতিরিক্ত পয়েন্ট</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Review Modal -->
+  <div class="modal" id="reviewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="reviewModalTitle">নতুন রিভিউ লিখুন</h2>
+        <button class="modal-close" onclick="closeReviewModal()">✕</button>
+      </div>
+
+      <form onsubmit="submitReview(event)">
+        <div class="form-group">
+          <label>অর্ডার নির্বাচন করুন *</label>
+          <select id="reviewOrderId" required>
+            <option value="">-- অর্ডার নির্বাচন করুন --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>রেটিং (তারকা) *</label>
+          <div class="rating-selector">
+            <button type="button" class="star-btn" data-rating="1" onclick="setRating(1)">⭐</button>
+            <button type="button" class="star-btn" data-rating="2" onclick="setRating(2)">⭐</button>
+            <button type="button" class="star-btn" data-rating="3" onclick="setRating(3)">⭐</button>
+            <button type="button" class="star-btn" data-rating="4" onclick="setRating(4)">⭐</button>
+            <button type="button" class="star-btn" data-rating="5" onclick="setRating(5)">⭐</button>
+          </div>
+          <input type="hidden" id="reviewRating" value="0">
+        </div>
+
+        <div class="form-group">
+          <label>আপনার মতামত</label>
+          <textarea id="reviewText" placeholder="সেবা সম্পর্কে আপনার অভিজ্ঞতা শেয়ার করুন..."></textarea>
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn btn-primary">রিভিউ জমা দিন</button>
+          <button type="button" class="btn btn-secondary" onclick="closeReviewModal()">বাতিল</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>লগইন করুন</h2>
+      </div>
+
+      <form onsubmit="login(event)">
+        <div class="form-group">
+          <label>ফোন নম্বর</label>
+          <input type="tel" id="loginPhone" placeholder="01xxxxxxxxx" required>
+        </div>
+        <div class="form-group">
+          <label>পাসওয়ার্ড</label>
+          <input type="password" id="loginPassword" required>
+        </div>
+        <div class="btn-group">
+          <button type="submit" class="btn btn-primary" style="width: 100%;">লগইন করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:3000/api';
+    let currentUserId = localStorage.getItem('userId');
+    let currentUserData = null;
+    let selectedRating = 0;
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!currentUserId) {
+        showLoginModal();
+      } else {
+        loadProfile();
+      }
+    });
+
+    // Login
+    async function login(e) {
+      e.preventDefault();
+      const phone = document.getElementById('loginPhone').value;
+      const password = document.getElementById('loginPassword').value;
+
+      try {
+        const res = await fetch(`${API_URL}/customers/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, password })
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          localStorage.setItem('userId', data.user.userId);
+          currentUserId = data.user.userId;
+          document.getElementById('loginModal').classList.remove('active');
+          loadProfile();
+          showAlert('লগইন সফল!', 'success');
+        } else {
+          showAlert(data.error || 'লগইন ব্যর্থ', 'error');
+        }
+      } catch (err) {
+        showAlert('ত্রুটি: ' + err.message, 'error');
+      }
+    }
+
+    // Logout
+    function logout() {
+      localStorage.removeItem('userId');
+      location.reload();
+    }
+
+    // Show/Hide Login Modal
+    function showLoginModal() {
+      document.getElementById('loginModal').classList.add('active');
+    }
+
+    // Load Profile
+    async function loadProfile() {
+      try {
+        const res = await fetch(`${API_URL}/customers/${currentUserId}`);
+        currentUserData = await res.json();
+
+        if (!res.ok) {
+          showLoginModal();
+          return;
+        }
+
+        // Update profile display
+        document.getElementById('headerWelcome').textContent = `${currentUserData.name} কে স্বাগতম`;
+        document.getElementById('profileAvatar').textContent = currentUserData.avatar;
+        document.getElementById('profileName').textContent = currentUserData.name;
+        document.getElementById('profilePhone').textContent = currentUserData.phone;
+        document.getElementById('profileEmail').textContent = currentUserData.email || '-';
+        document.getElementById('profileJoined').textContent = new Date(currentUserData.joinedDate).toLocaleDateString('bn-BD');
+
+        // Update stats
+        document.getElementById('statOrders').textContent = currentUserData.totalOrders;
+        document.getElementById('statSpent').textContent = currentUserData.totalSpent + ' ৳';
+        document.getElementById('statPoints').textContent = currentUserData.loyaltyPoints;
+        document.getElementById('statTier').textContent = getTierName(currentUserData.membershipTier);
+
+        // Populate edit form
+        document.getElementById('editName').value = currentUserData.name;
+        document.getElementById('editEmail').value = currentUserData.email;
+        document.getElementById('editAddress').value = currentUserData.address;
+        document.getElementById('editPickupTime').value = currentUserData.preferences?.preferredPickupTime || '08:00-10:00';
+        document.getElementById('editNotifications').value = currentUserData.preferences?.notifications || true;
+
+        // Load orders and reviews
+        loadOrders();
+        loadReviews();
+      } catch (err) {
+        showAlert('প্রোফাইল লোড করতে ব্যর্থ', 'error');
+      }
+    }
+
+    // Load Orders
+    async function loadOrders() {
+      try {
+        const res = await fetch(`${API_URL}/customers/${currentUserId}/orders`);
+        const orders = await res.json();
+
+        const ordersList = document.getElementById('ordersList');
+        if (orders.length === 0) {
+          ordersList.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📦</div><p>আপনার কোনো অর্ডার নেই</p></div>`;
+          return;
+        }
+
+        ordersList.innerHTML = orders.map(order => `
+          <div class="order-card">
+            <div class="order-header">
+              <div>
+                <div class="order-id">${order.orderId}</div>
+                <div class="order-date">${new Date(order.date).toLocaleDateString('bn-BD')}</div>
+              </div>
+              <div style="text-align: right;">
+                <div class="order-amount">${order.amount} ৳</div>
+                <span class="order-status ${order.status === 'delivered' ? 'status-delivered' : 'status-pending'}">
+                  ${order.status === 'delivered' ? 'ডেলিভার হয়েছে' : 'পেন্ডিং'}
+                </span>
+              </div>
+            </div>
+            ${order.status === 'delivered' && order.reviewStatus === 'pending' ? 
+              `<button class="review-link" onclick="openReviewModal('${order.orderId}')">রিভিউ লিখুন →</button>` :
+              `<p style="color: var(--gr); font-size: 12px;">✓ রিভিউ দেওয়া হয়েছে</p>`
+            }
+          </div>
+        `).join('');
+
+        // Populate review dropdown
+        const reviewOrderSelect = document.getElementById('reviewOrderId');
+        reviewOrderSelect.innerHTML = '<option value="">-- অর্ডার নির্বাচন করুন --</option>';
+        orders.filter(o => o.status === 'delivered' && o.reviewStatus === 'pending').forEach(order => {
+          const opt = document.createElement('option');
+          opt.value = order.orderId;
+          opt.textContent = `${order.orderId} - ${order.amount} ৳`;
+          reviewOrderSelect.appendChild(opt);
+        });
+      } catch (err) {
+        console.error('Order load error:', err);
+      }
+    }
+
+    // Load Reviews
+    async function loadReviews() {
+      try {
+        const res = await fetch(`${API_URL}/customers/${currentUserId}/reviews`);
+        const reviews = await res.json();
+
+        const reviewsList = document.getElementById('reviewsList');
+        if (reviews.length === 0) {
+          reviewsList.innerHTML = `<div class="empty-state"><div class="empty-state-icon">⭐</div><p>আপনি এখনও কোনো রিভিউ লেখেননি</p></div>`;
+          return;
+        }
+
+        reviewsList.innerHTML = reviews.map(review => `
+          <div class="review-card">
+            <div class="review-header">
+              <div>
+                <div class="stars">${'⭐'.repeat(review.rating)}</div>
+                <div class="review-date">${new Date(review.createdAt).toLocaleDateString('bn-BD')}</div>
+              </div>
+            </div>
+            <div class="review-text">${review.text}</div>
+            <div class="review-footer">
+              <span>${review.orderId}</span>
+              <button class="helpful-btn" onclick="markHelpful('${review.id}')">সহায়ক (${review.helpful})</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error('Review load error:', err);
+      }
+    }
+
+    // Update Profile
+    async function updateProfile(e) {
+      e.preventDefault();
+      
+      const updateData = {
+        name: document.getElementById('editName').value,
+        email: document.getElementById('editEmail').value,
+        address: document.getElementById('editAddress').value,
+        preferences: {
+          notifications: document.getElementById('editNotifications').value === 'true',
+          emailUpdates: false,
+          preferredPickupTime: document.getElementById('editPickupTime').value
+        }
+      };
+
+      try {
+        const res = await fetch(`${API_URL}/customers/${currentUserId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(updateData)
+        });
+
+        if (res.ok) {
+          showAlert('প্রোফাইল আপডেট সফল!', 'success');
+          loadProfile();
+        } else {
+          const data = await res.json();
+          showAlert(data.error || 'আপডেট ব্যর্থ', 'error');
+        }
+      } catch (err) {
+        showAlert('ত্রুটি: ' + err.message, 'error');
+      }
+    }
+
+    // Change Password
+    async function changePassword(e) {
+      e.preventDefault();
+
+      const oldPassword = document.getElementById('oldPassword').value;
+      const newPassword = document.getElementById('newPassword').value;
+
+      try {
+        const res = await fetch(`${API_URL}/customers/${currentUserId}/password`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ oldPassword, newPassword })
+        });
+
+        if (res.ok) {
+          showAlert('পাসওয়ার্ড পরিবর্তন সফল!', 'success');
+          document.getElementById('oldPassword').value = '';
+          document.getElementById('newPassword').value = '';
+        } else {
+          const data = await res.json();
+          showAlert(data.error || 'পাসওয়ার্ড পরিবর্তন ব্যর্থ', 'error');
+        }
+      } catch (err) {
+        showAlert('ত্রুটি: ' + err.message, 'error');
+      }
+    }
+
+    // Open Review Modal
+    function openReviewModal(orderId) {
+      if (orderId) {
+        document.getElementById('reviewOrderId').value = orderId;
+      }
+      document.getElementById('reviewModal').classList.add('active');
+      resetRating();
+    }
+
+    // Close Review Modal
+    function closeReviewModal() {
+      document.getElementById('reviewModal').classList.remove('active');
+      document.getElementById('reviewText').value = '';
+      resetRating();
+    }
+
+    // Set Rating
+    function setRating(rating) {
+      selectedRating = rating;
+      document.getElementById('reviewRating').value = rating;
+      
+      document.querySelectorAll('.star-btn').forEach((btn, idx) => {
+        if (idx < rating) {
+          btn.classList.add('selected');
+        } else {
+          btn.classList.remove('selected');
+        }
+      });
+    }
+
+    // Reset Rating
+    function resetRating() {
+      selectedRating = 0;
+      document.getElementById('reviewRating').value = 0;
+      document.querySelectorAll('.star-btn').forEach(btn => btn.classList.remove('selected'));
+    }
+
+    // Submit Review
+    async function submitReview(e) {
+      e.preventDefault();
+
+      const orderId = document.getElementById('reviewOrderId').value;
+      const rating = parseInt(document.getElementById('reviewRating').value);
+      const text = document.getElementById('reviewText').value;
+
+      if (rating === 0) {
+        showAlert('দয়া করে রেটিং নির্বাচন করুন', 'error');
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_URL}/reviews`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            orderId,
+            userId: currentUserId,
+            userName: currentUserData.name,
+            rating,
+            text
+          })
+        });
+
+        if (res.ok) {
+          showAlert('রিভিউ জমা দেওয়া হয়েছে!', 'success');
+          closeReviewModal();
+          loadReviews();
+          loadOrders();
+        } else {
+          const data = await res.json();
+          showAlert(data.error || 'রিভিউ জমা দিতে ব্যর্থ', 'error');
+        }
+      } catch (err) {
+        showAlert('ত্রুটি: ' + err.message, 'error');
+      }
+    }
+
+    // Mark Review as Helpful
+    async function markHelpful(reviewId) {
+      try {
+        const res = await fetch(`${API_URL}/reviews/${reviewId}/helpful`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' }
+        });
+
+        if (res.ok) {
+          loadReviews();
+        }
+      } catch (err) {
+        showAlert('ত্রুটি: ' + err.message, 'error');
+      }
+    }
+
+    // Switch Tab
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      
+      document.getElementById(`${tabName}-tab`).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // Show Alert
+    function showAlert(message, type) {
+      const alert = document.getElementById(`${type}Alert`);
+      alert.textContent = message;
+      alert.classList.add('show');
+      setTimeout(() => alert.classList.remove('show'), 3000);
+    }
+
+    // Get Tier Name
+    function getTierName(tier) {
+      const tiers = {
+        bronze: '🥉 ব্রোঞ্জ',
+        silver: '🥈 সিলভার',
+        gold: '🥇 গোল্ড',
+        platinum: '💎 প্ল্যাটিনাম'
+      };
+      return tiers[tier] || tier;
+    }
+  </script>
+
+</body>
+</html>

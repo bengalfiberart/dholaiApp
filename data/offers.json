@@ -1,0 +1,62 @@
+[
+  {
+    "title": "প্রথম অর্ডার",
+    "pct": 35,
+    "desc": "নতুন গ্রাহকের প্রথম অর্ডারে একবারমাত্র",
+    "period": "একবার",
+    "startAt": "",
+    "endAt": "",
+    "active": true,
+    "color": "#10b981"
+  },
+  {
+    "title": "ঈদ স্পেশাল",
+    "pct": 30,
+    "desc": "ঈদুল ফিতর ও ঈদুল আজহা উপলক্ষে",
+    "period": "ঈদের সপ্তাহ",
+    "startAt": "",
+    "endAt": "",
+    "active": true,
+    "color": "#7c3aed"
+  },
+  {
+    "title": "নাইট অর্ডার",
+    "pct": 15,
+    "desc": "রাত ৮টা থেকে ১১টার মধ্যে বুকিং",
+    "period": "রাত ৮–১১টা",
+    "startAt": "",
+    "endAt": "",
+    "active": true,
+    "color": "#0c2f52"
+  },
+  {
+    "title": "মনসুন অফার",
+    "pct": 25,
+    "desc": "বর্ষা মৌসুমে বিশেষ সুবিধা",
+    "period": "জুন–আগস্ট",
+    "startAt": "",
+    "endAt": "",
+    "active": true,
+    "color": "#0891b2"
+  },
+  {
+    "title": "রেফারেল বোনাস",
+    "pct": 10,
+    "desc": "বন্ধুকে রেফার করলে পরবর্তী অর্ডারে",
+    "period": "সবসময়",
+    "startAt": "",
+    "endAt": "",
+    "active": false,
+    "color": "#d97706"
+  },
+  {
+    "title": "Test",
+    "pct": 10,
+    "desc": "TestTestTest",
+    "period": "সবসময়",
+    "startAt": "2026-05-21T00:00",
+    "endAt": "6202-03-01T18:11",
+    "active": false,
+    "color": "#ef4444"
+  }
+]

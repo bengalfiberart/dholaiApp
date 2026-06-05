@@ -1,0 +1,29 @@
+{
+  "silver": {
+    "tier": "silver",
+    "name": "সিলভার",
+    "minPoints": 0,
+    "price": 0,
+    "discount": 5,
+    "bonus": 2,
+    "features": "সীমিত ছাড়\nমাসিক অফার\nজন্মদিনের উপহার"
+  },
+  "gold": {
+    "tier": "gold",
+    "name": "গোল্ড",
+    "minPoints": 500,
+    "price": 500,
+    "discount": 10,
+    "bonus": 5,
+    "features": "শক্তিশালী ছাড়\nঅগ্রাধিকার সহায়তা\nসাপ্তাহিক অফার\nবিশেষ ইভেন্ট প্রবেশাধিকার"
+  },
+  "platinum": {
+    "tier": "platinum",
+    "name": "প্লাটিনাম",
+    "minPoints": 2000,
+    "price": 1500,
+    "discount": 15,
+    "bonus": 10,
+    "features": "সর্বোচ্চ ছাড়\nপ্রিমিয়াম সহায়তা\nপ্রতিদিনের অফার\nVIP ইভেন্ট এবং প্রাথমিক অ্যাক্সেস\nডেডিকেটেড অ্যাকাউন্ট ম্যানেজার"
+  }
+}

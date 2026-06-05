@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>ধোলাই স্টাফ অ্যাপ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Primary palette */
+  --p:#0369a1;--pl:#0ea5e9;--pxl:#e0f2fe;
+  --navy:#071e38;--navy2:#0c2f52;--sky:#38bdf8;--foam:#7dd3fc;
+  /* Semantic */
+  --g:#10b981;--g2:#34d399;--gl:#d1fae5;--gd:#065f46;
+  --o:#f59e0b;--o2:#fbbf24;--ol:#fef3c7;--od:#92400e;
+  --r:#dc2626;--rl:#fee2e2;
+  --pu:#8b5cf6;--pul:#ede9fe;
+  /* Neutrals */
+  --gr:#64748b;--gr2:#94a3b8;
+  --lgr:#f1f5f9;--bd:#e2e8f0;--bd2:#cbd5e1;
+  --bg:#f0f9ff;--bg2:#f8fafc;--txt:#0f172a;--txt2:#1e293b;
+  /* Effects */
+  --shadow-sm:0 1px 3px rgba(15,23,42,.06),0 1px 2px rgba(15,23,42,.04);
+  --shadow:0 4px 14px rgba(15,23,42,.08),0 2px 4px rgba(15,23,42,.04);
+  --shadow-lg:0 18px 40px -12px rgba(15,23,42,.22),0 8px 16px rgba(15,23,42,.06);
+  --ease:cubic-bezier(.4,0,.2,1);
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Noto Sans Bengali',sans-serif;background:var(--bg);color:var(--txt);font-size:14px;overflow-x:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+button{cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;border:none;background:none}
+input,select,textarea{font-family:inherit}
+:focus-visible{outline:2px solid var(--pl);outline-offset:2px;border-radius:6px}
+
+/* ════════════════════════════════════════
+   LOGIN SCREEN — full-bleed, premium
+   ════════════════════════════════════════ */
+#login-screen{position:fixed;inset:0;background:radial-gradient(circle at 30% 20%,rgba(56,189,248,.25),transparent 50%),radial-gradient(circle at 80% 80%,rgba(139,92,246,.18),transparent 50%),linear-gradient(160deg,#040f1f,#071e38 35%,#0c2f52);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9999;overflow-y:auto}
+.staff-login-box{background:#fff;border-radius:24px;width:100%;max-width:380px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.55),0 8px 20px rgba(0,0,0,.15);position:relative}
+.staff-login-box::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#0ea5e9,#8b5cf6,#10b981);z-index:1}
+.slb-hdr{background:linear-gradient(135deg,#071e38,#0369a1);padding:30px 22px 24px;text-align:center;position:relative;overflow:hidden}
+.slb-hdr::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 100%,rgba(56,189,248,.25),transparent 70%);pointer-events:none}
+.slb-logo{font-size:28px;font-weight:900;color:#7dd3fc;margin-bottom:4px;letter-spacing:.3px;position:relative}
+.slb-sub{font-size:11px;color:rgba(186,230,253,.65);letter-spacing:.5px;text-transform:uppercase;font-weight:700;position:relative}
+.slb-icon{width:62px;height:62px;background:linear-gradient(135deg,rgba(14,165,233,.25),rgba(56,189,248,.12));border:2px solid rgba(56,189,248,.4);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:16px auto 0;position:relative;box-shadow:0 4px 16px rgba(14,165,233,.3)}
+.slb-body{padding:24px}
+.lf{margin-bottom:14px}
+.lf label{display:block;font-size:11px;font-weight:800;color:var(--gr);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.lf input{width:100%;padding:13px 14px;border:1.5px solid var(--bd);border-radius:11px;font-size:14px;outline:none;background:var(--bg2);transition:all .2s var(--ease);color:var(--txt)}
+.lf input:focus{border-color:var(--pl);background:#fff;box-shadow:0 0 0 3px rgba(14,165,233,.12);transform:translateY(-1px)}
+.lf input:hover:not(:focus){border-color:var(--bd2);background:#fff}
+.login-btn{width:100%;background:linear-gradient(135deg,var(--p),var(--pl));border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:800;color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(3,105,161,.32),inset 0 1px 0 rgba(255,255,255,.2);transition:all .2s var(--ease);margin-top:4px;letter-spacing:.3px;position:relative;overflow:hidden}
+.login-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transform:translateX(-100%);transition:transform .55s ease}
+.login-btn:hover::before{transform:translateX(100%)}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(3,105,161,.42),inset 0 1px 0 rgba(255,255,255,.25)}
+.login-btn:active{transform:translateY(0) scale(.98)}
+.login-err{background:var(--rl);color:var(--r);border-radius:10px;padding:10px 13px;font-size:12px;margin-bottom:11px;display:none;text-align:center;font-weight:700;border:1px solid rgba(220,38,38,.18)}
+.login-err.show{display:block;animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.or-divider{text-align:center;font-size:11px;color:var(--gr2);margin:16px 0;position:relative;font-weight:600;letter-spacing:.4px}
+.or-divider::before,.or-divider::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:linear-gradient(90deg,transparent,var(--bd),transparent)}
+.or-divider::before{left:0}.or-divider::after{right:0}
+.otp-login-btn{width:100%;background:rgba(14,165,233,.08);border:1.5px solid rgba(14,165,233,.22);border-radius:12px;padding:12px;font-size:13px;font-weight:800;color:var(--p);cursor:pointer;transition:all .2s var(--ease)}
+.otp-login-btn:hover{background:rgba(14,165,233,.14);border-color:rgba(14,165,233,.32);transform:translateY(-1px)}
+.otp-login-btn:active{transform:scale(.98)}
+
+/* OTP step */
+.otp-step{display:none}
+.otp-step.active{display:block}
+.otp-row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,2vw,10px);margin-bottom:10px}
+.otp-in{width:100%;aspect-ratio:1/1.1;max-height:60px;border:2px solid var(--bd);border-radius:12px;text-align:center;font-size:clamp(20px,5vw,26px);font-weight:900;font-family:'JetBrains Mono',monospace;outline:none;background:var(--bg2);transition:all .2s var(--ease);color:var(--txt);padding:0}
+.otp-in:focus{border-color:var(--pl);background:#fff;box-shadow:0 0 0 3px rgba(14,165,233,.15);transform:translateY(-1px)}
+.otp-in.filled{border-color:var(--g);background:#f0fdf4;color:var(--gd)}
+
+/* ════════════════════════════════════════
+   APP SHELL
+   ════════════════════════════════════════ */
+#app{display:none;height:100vh;flex-direction:column;overflow:hidden}
+#app.visible{display:flex;animation:fadeIn .35s var(--ease)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ════════════════════════════════════════
+   TOP BAR — premium gradient + safe-area
+   ════════════════════════════════════════ */
+.staff-topbar{background:linear-gradient(135deg,#040f1f,#071e38 40%,#0369a1);padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:11px;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.18);position:relative;z-index:10}
+.staff-topbar::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(125,211,252,.3),transparent)}
+.st-back{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:10px;width:36px;height:36px;color:#fff;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;transition:all .2s var(--ease)}
+.st-back:hover{background:rgba(255,255,255,.22)}
+.st-back.show{display:flex}
+.st-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#0ea5e9,#7dd3fc);border:2px solid rgba(56,189,248,.5);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;flex-shrink:0;box-shadow:0 3px 10px rgba(14,165,233,.4)}
+.st-info{flex:1;min-width:0}
+.st-name{font-size:13.5px;font-weight:900;color:#fff;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-role{font-size:10.5px;color:rgba(186,230,253,.7);margin-top:1px}
+.st-status-dot{width:9px;height:9px;border-radius:50%;background:#10b981;flex-shrink:0;box-shadow:0 0 0 3px rgba(16,185,129,.25);animation:liveDot 2s ease-in-out infinite}
+@keyframes liveDot{0%,100%{box-shadow:0 0 0 3px rgba(16,185,129,.25)}50%{box-shadow:0 0 0 5px rgba(16,185,129,.1)}}
+.st-logout{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:6px 11px;color:rgba(255,255,255,.85);font-size:10.5px;font-weight:800;cursor:pointer;transition:all .2s var(--ease)}
+.st-logout:hover{background:rgba(220,38,38,.25);border-color:rgba(220,38,38,.35);color:#fff}
+
+/* ════════════════════════════════════════
+   TAB BAR — modern pill style
+   ════════════════════════════════════════ */
+.tab-bar{background:#fff;border-top:1px solid var(--bd);display:flex;flex-shrink:0;order:1;padding:6px 6px max(6px,env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(15,23,42,.06);position:relative;z-index:5}
+.tab-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;cursor:pointer;transition:all .25s var(--ease);color:var(--gr);font-size:10px;font-weight:700;gap:3px;position:relative;border-radius:12px}
+.tab-item:active{transform:scale(.94)}
+.tab-item.active{color:var(--p);background:linear-gradient(180deg,rgba(14,165,233,.1),rgba(14,165,233,.04))}
+.tab-item.active::before{content:'';position:absolute;top:4px;left:50%;transform:translateX(-50%);width:24px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--p),var(--pl))}
+.tab-icon{font-size:22px;line-height:1;transition:transform .25s var(--ease)}
+.tab-item.active .tab-icon{transform:scale(1.1)}
+.tab-badge{position:absolute;top:4px;right:calc(50% - 18px);background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;border-radius:50px;font-size:9px;font-weight:900;padding:2px 6px;min-width:18px;text-align:center;box-shadow:0 2px 6px rgba(220,38,38,.4);animation:badgePop .3s var(--ease)}
+@keyframes badgePop{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* ════════════════════════════════════════
+   CONTENT
+   ════════════════════════════════════════ */
+.staff-content{flex:1;overflow-y:auto;background:var(--bg);-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+
+/* ════════════════════════════════════════
+   HOME — hero header + stats
+   ════════════════════════════════════════ */
+.home-header{background:linear-gradient(135deg,#040f1f,#071e38 40%,#0369a1);padding:18px 16px 22px;color:#fff;margin-bottom:0;position:relative;overflow:hidden}
+.home-header::after{content:'';position:absolute;top:-40%;right:-20%;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(125,211,252,.2),transparent 70%);pointer-events:none}
+.home-date{font-size:11.5px;color:rgba(186,230,253,.7);margin-bottom:4px;font-weight:600;letter-spacing:.3px;position:relative}
+.home-greet{font-size:19px;font-weight:900;margin-bottom:16px;letter-spacing:.2px;position:relative}
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;position:relative}
+.hs-card{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:13px 8px;text-align:center;backdrop-filter:blur(10px);transition:all .25s var(--ease);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.hs-card:hover{transform:translateY(-2px);background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.08));border-color:rgba(255,255,255,.25)}
+.hs-val{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:800;color:#fff;line-height:1;letter-spacing:-.5px}
+.hs-lbl{font-size:10px;color:rgba(186,230,253,.7);margin-top:4px;font-weight:700;letter-spacing:.3px}
+
+/* ════════════════════════════════════════
+   ORDER CARDS — modern, elevated
+   ════════════════════════════════════════ */
+.order-section{padding:16px 14px}
+.sec-title{font-size:14px;font-weight:900;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;color:var(--txt2);letter-spacing:.2px}
+.sec-badge{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;border-radius:50px;font-size:10px;font-weight:900;padding:3px 10px;box-shadow:0 2px 6px rgba(220,38,38,.32);min-width:24px;text-align:center}
+.order-card{background:#fff;border-radius:16px;padding:15px;box-shadow:var(--shadow);margin-bottom:11px;border:1.5px solid var(--bd);transition:all .25s var(--ease);cursor:pointer;position:relative;overflow:hidden}
+.order-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--pl),var(--p));border-radius:16px 0 0 16px}
+.order-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:rgba(14,165,233,.25)}
+.order-card:active{transform:translateY(0) scale(.98)}
+.order-card.priority{border-color:rgba(245,158,11,.5);background:linear-gradient(180deg,#fffbeb,#fff)}
+.order-card.priority::before{background:linear-gradient(180deg,#fbbf24,#d97706)}
+.order-card.priority::after{content:'⚡ অগ্রাধিকার';position:absolute;top:10px;right:12px;font-size:9px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:3px 8px;border-radius:5px;font-weight:800;letter-spacing:.3px}
+.oc-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;padding-left:8px}
+.oc-id{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:800;color:var(--p);background:var(--pxl);padding:3px 9px;border-radius:6px;letter-spacing:.3px}
+.oc-time{font-size:11px;font-weight:800;color:var(--od);background:linear-gradient(135deg,#fef3c7,#fde68a);padding:3px 10px;border-radius:50px;border:1px solid rgba(245,158,11,.25)}
+.oc-name{font-size:15px;font-weight:900;margin-bottom:4px;color:var(--txt);padding-left:8px;letter-spacing:.1px}
+.oc-addr{font-size:12px;color:var(--gr);display:flex;align-items:flex-start;gap:6px;margin-bottom:10px;line-height:1.5;padding-left:8px}
+.oc-addr-icon{flex-shrink:0;margin-top:1px;font-size:14px}
+.oc-svc-badge{display:inline-block;background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:var(--p);font-size:10px;font-weight:800;padding:4px 11px;border-radius:50px;margin-bottom:11px;margin-left:8px;border:1px solid rgba(14,165,233,.18);letter-spacing:.2px}
+.oc-actions{display:flex;gap:7px;flex-wrap:wrap;padding-left:8px}
+.oc-btn{flex:1;min-width:80px;padding:11px 8px;border:none;border-radius:11px;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;transition:all .25s var(--ease);text-align:center;letter-spacing:.2px;box-shadow:0 3px 10px rgba(0,0,0,.08);position:relative;overflow:hidden}
+.oc-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.oc-btn:active{transform:scale(.96)}
+.btn-pickup{background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;box-shadow:0 4px 12px rgba(3,105,161,.35)}
+.btn-received{background:linear-gradient(135deg,var(--pu),#a78bfa);color:#fff;box-shadow:0 4px 12px rgba(139,92,246,.35)}
+.btn-wash{background:linear-gradient(135deg,#0891b2,#06b6d4);color:#fff;box-shadow:0 4px 12px rgba(8,145,178,.35)}
+.btn-delivery{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff;box-shadow:0 4px 12px rgba(217,119,6,.35)}
+.btn-done{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;box-shadow:0 4px 12px rgba(16,185,129,.35)}
+.btn-map{background:var(--lgr);border:1.5px solid var(--bd);color:var(--gr);font-size:15px;flex:0;min-width:46px;padding:11px 12px;box-shadow:none}
+.btn-map:hover{background:var(--pxl);color:var(--p);border-color:rgba(14,165,233,.3)}
+.btn-wa{background:linear-gradient(135deg,rgba(37,211,102,.1),rgba(34,197,94,.08));border:1.5px solid rgba(37,211,102,.25);color:#16a34a;font-size:15px;flex:0;min-width:46px;padding:11px 12px;box-shadow:none}
+.btn-wa:hover{background:linear-gradient(135deg,#25d366,#22c55e);color:#fff;border-color:transparent}
+.oc-status-bar{display:flex;gap:5px;margin-top:11px;padding-left:8px}
+.osb-dot{flex:1;height:5px;border-radius:50px;background:var(--lgr);transition:background .3s ease}
+.oc-detail-btn{display:block;width:100%;margin-top:10px;padding:9px 12px;background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1.5px solid #93c5fd;border-radius:10px;color:#1e40af;font-family:'Noto Sans Bengali',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:all .18s ease}
+.oc-detail-btn:hover{background:linear-gradient(135deg,#dbeafe,#bfdbfe);border-color:#60a5fa;transform:translateY(-1px);box-shadow:0 4px 12px rgba(59,130,246,.18)}
+.oc-detail-btn:active{transform:translateY(0) scale(.98)}
+.osb-dot.done{background:linear-gradient(90deg,var(--g),var(--g2));box-shadow:0 1px 4px rgba(16,185,129,.3)}
+.osb-dot.active{background:linear-gradient(90deg,var(--o),var(--o2));animation:pulse 1.2s ease-in-out infinite;box-shadow:0 1px 4px rgba(245,158,11,.3)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* ════════════════════════════════════════
+   PROGRESS STEPS
+   ════════════════════════════════════════ */
+.progress-steps{display:flex;gap:0;margin:16px 0;padding:0 4px}
+.ps-step{flex:1;text-align:center;position:relative}
+.ps-step:not(:last-child)::after{content:'';position:absolute;top:14px;left:60%;right:-40%;height:3px;background:var(--lgr);z-index:0;border-radius:2px;transition:background .3s ease}
+.ps-step.done:not(:last-child)::after{background:linear-gradient(90deg,var(--g),var(--g2))}
+.ps-circle{width:30px;height:30px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;position:relative;z-index:1;transition:all .3s var(--ease)}
+.ps-step .ps-circle{background:var(--lgr);color:var(--gr);border:2px solid var(--bd)}
+.ps-step.done .ps-circle{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(16,185,129,.32)}
+.ps-step.current .ps-circle{background:linear-gradient(135deg,var(--o),var(--o2));color:#fff;border-color:transparent;box-shadow:0 0 0 5px rgba(245,158,11,.2),0 4px 12px rgba(245,158,11,.32);transform:scale(1.1)}
+.ps-label{font-size:9.5px;color:var(--gr);font-weight:700;line-height:1.3;letter-spacing:.2px}
+.ps-step.done .ps-label{color:var(--gd)}
+.ps-step.current .ps-label{color:var(--od);font-weight:900}
+
+/* ════════════════════════════════════════
+   DETAIL VIEW
+   ════════════════════════════════════════ */
+.detail-view{background:#fff;padding:18px 16px;min-height:calc(100vh - 130px)}
+.dv-back{display:inline-flex;align-items:center;gap:8px;color:var(--p);font-size:13px;font-weight:800;cursor:pointer;margin-bottom:16px;padding:7px 14px 7px 10px;border-radius:50px;background:var(--pxl);transition:all .2s var(--ease)}
+.dv-back:hover{background:#bae6fd;transform:translateX(-2px)}
+.dv-id{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--p),var(--pl));padding:6px 16px;border-radius:50px;display:inline-block;margin-bottom:14px;box-shadow:0 4px 12px rgba(14,165,233,.32);letter-spacing:.5px}
+.dv-name{font-size:22px;font-weight:900;margin-bottom:6px;color:var(--txt);letter-spacing:.1px}
+.dv-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--lgr);font-size:13px;align-items:center;gap:10px}
+.dv-row:last-of-type{border-bottom:none}
+.dv-label{color:var(--gr);font-weight:700;font-size:12px}
+.dv-val{font-weight:800;text-align:right;max-width:60%;color:var(--txt2);word-break:break-word}
+.dv-section{font-size:11px;font-weight:900;color:var(--gr);text-transform:uppercase;letter-spacing:1px;margin:18px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--lgr);display:flex;align-items:center;gap:6px}
+.dv-map-btn{width:100%;background:linear-gradient(135deg,#0369a1,#0ea5e9);border:none;border-radius:13px;padding:14px;font-family:inherit;font-size:13.5px;font-weight:900;color:#fff;cursor:pointer;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 6px 18px rgba(3,105,161,.32);transition:all .25s var(--ease);letter-spacing:.2px}
+.dv-map-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(3,105,161,.42)}
+.dv-map-btn:active{transform:scale(.98)}
+.dv-wa-btn{width:100%;background:linear-gradient(135deg,#25d366,#22c55e);border:none;border-radius:13px;padding:14px;font-family:inherit;font-size:13.5px;font-weight:900;color:#fff;cursor:pointer;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 6px 18px rgba(37,211,102,.32);transition:all .25s var(--ease);letter-spacing:.2px}
+.dv-wa-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,211,102,.42)}
+.dv-wa-btn:active{transform:scale(.98)}
+.status-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.status-btn-full{grid-column:1/-1}
+
+/* ════════════════════════════════════════
+   HISTORY
+   ════════════════════════════════════════ */
+.hist-card{background:#fff;border-radius:14px;padding:13px 15px;box-shadow:var(--shadow-sm);margin-bottom:9px;border:1px solid var(--bd);transition:all .2s var(--ease);position:relative;overflow:hidden}
+.hist-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--g2);border-radius:14px 0 0 14px}
+.hist-card:hover{transform:translateY(-1px);box-shadow:var(--shadow);border-color:var(--bd2)}
+.hc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.hc-id{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;color:var(--p);background:var(--pxl);padding:2px 8px;border-radius:5px}
+.hc-amt{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;color:var(--g);letter-spacing:.3px}
+.hc-name{font-size:13.5px;font-weight:800;margin-bottom:3px;color:var(--txt2)}
+.hc-meta{font-size:11px;color:var(--gr);font-weight:600}
+
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:50px;font-size:10px;font-weight:900;letter-spacing:.3px}
+.bs-done{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:var(--gd);border:1px solid rgba(16,185,129,.18)}
+.bs-pending{background:linear-gradient(135deg,#fef3c7,#fde68a);color:var(--od);border:1px solid rgba(245,158,11,.18)}
+.bs-pickup{background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:#1e40af;border:1px solid rgba(59,130,246,.18)}
+.bs-cancel{background:linear-gradient(135deg,#fee2e2,#fecaca);color:#991b1b;border:1px solid rgba(220,38,38,.18)}
+
+/* ════════════════════════════════════════
+   PROFILE
+   ════════════════════════════════════════ */
+.profile-card{background:#fff;border-radius:16px;padding:22px;margin:14px;box-shadow:var(--shadow);border:1px solid var(--bd);position:relative;overflow:hidden}
+.profile-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--p),var(--pl),var(--g))}
+.perf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:16px}
+.pg-card{background:linear-gradient(160deg,var(--lgr),#fff);border-radius:12px;padding:14px 8px;text-align:center;border:1px solid var(--bd);transition:all .2s var(--ease)}
+.pg-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--bd2)}
+.pgc-val{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:800;color:var(--p);line-height:1}
+.pgc-lbl{font-size:10px;color:var(--gr);margin-top:4px;font-weight:700;letter-spacing:.2px}
+
+/* ════════════════════════════════════════
+   MAP MODAL
+   ════════════════════════════════════════ */
+.map-modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.7);backdrop-filter:blur(4px);z-index:1000;align-items:flex-end;justify-content:center;animation:fadeIn .2s var(--ease)}
+.map-modal.open{display:flex}
+.map-sheet{background:#fff;border-radius:22px 22px 0 0;width:100%;max-height:85vh;overflow-y:auto;animation:slideUp .3s var(--ease);box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.map-sheet::before{content:'';display:block;width:40px;height:4px;background:var(--bd2);border-radius:2px;margin:8px auto 0}
+.map-sheet-hdr{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bd)}
+.map-sheet-title{font-size:15px;font-weight:900;color:var(--txt)}
+.map-close{background:var(--lgr);border:none;border-radius:10px;width:34px;height:34px;font-size:14px;cursor:pointer;color:var(--gr);transition:all .2s var(--ease)}
+.map-close:hover{background:var(--rl);color:var(--r)}
+.map-iframe-wrap{width:100%;height:260px;background:var(--lgr);position:relative;overflow:hidden}
+.map-iframe-wrap iframe{width:100%;height:100%;border:none}
+.map-actions{padding:16px;display:flex;flex-direction:column;gap:10px}
+.map-action-btn{padding:14px;border-radius:13px;font-family:inherit;font-size:13.5px;font-weight:900;cursor:pointer;text-align:center;border:none;transition:all .25s var(--ease);display:flex;align-items:center;justify-content:center;gap:9px;letter-spacing:.2px}
+.map-action-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.map-action-btn:active{transform:scale(.98)}
+
+/* ════════════════════════════════════════
+   TOAST + LOADING + EMPTY STATE
+   ════════════════════════════════════════ */
+.toast{position:fixed;bottom:80px;left:14px;right:14px;max-width:380px;margin:0 auto;background:linear-gradient(135deg,#1e293b,#0f172a);color:#fff;padding:13px 18px;border-radius:14px;font-size:12.5px;font-weight:700;box-shadow:0 12px 32px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.05);z-index:99999;transform:translateY(20px);opacity:0;transition:all .35s var(--ease);text-align:center;letter-spacing:.2px;border:1px solid rgba(56,189,248,.18)}
+.toast.show{transform:translateY(0);opacity:1}
+
+.loading-spin{display:inline-block;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.3);border-radius:50%;border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.empty-state{text-align:center;padding:60px 24px;color:var(--gr);animation:fadeIn .4s var(--ease)}
+.empty-icon{font-size:60px;margin-bottom:14px;opacity:.7;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.empty-msg{font-size:13.5px;font-weight:700;color:var(--gr);line-height:1.5}
+.empty-sub{font-size:11.5px;color:var(--gr2);margin-top:6px;font-weight:600}
+
+/* Small screen tweaks */
+@media (max-width:380px){
+  .home-stats{gap:7px}
+  .hs-val{font-size:20px}
+  .oc-btn{font-size:11px;min-width:72px;padding:10px 6px}
+  .st-logout{padding:5px 9px;font-size:10px;margin-left:auto}
+}
+
+/* Tablet+ */
+@media (min-width:600px){
+  .staff-content{padding:0}
+  .order-section{padding:18px 22px;max-width:780px;margin:0 auto}
+  .home-header{padding:24px 22px 28px}
+  .profile-card{max-width:780px;margin:14px auto}
+  .detail-view{max-width:780px;margin:0 auto}
+  .map-sheet{max-width:600px;border-radius:22px;margin:auto 0 24px}
+  .map-modal{align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── LOGIN ─── -->
+<div id="login-screen">
+  <div class="staff-login-box">
+    <div class="slb-hdr">
+      <img src="logo.png" alt="ধোলাই" style="height:46px;width:auto;display:block;margin:0 auto 8px">
+      <div class="slb-logo" style="font-size:16px;letter-spacing:.5px">স্টাফ অ্যাপ</div>
+      <div class="slb-sub">Delivery & Pickup App</div>
+      <div class="slb-icon">🚴</div>
+    </div>
+    <div class="slb-body">
+      <div class="login-err" id="login-err">❌ ভুল ইউজারনেম বা পাসওয়ার্ড</div>
+
+      <!-- Username/Password login -->
+      <div id="up-step">
+        <div class="lf"><label>ইউজারনেম</label><input type="text" id="s-user" placeholder="ইউজারনেম" autocomplete="username"></div>
+        <div class="lf"><label>পাসওয়ার্ড</label><input type="password" id="s-pass" placeholder="পাসওয়ার্ড" autocomplete="current-password"></div>
+        <button class="login-btn" onclick="doStaffLogin()">🔐 লগইন করুন</button>
+        <div class="or-divider">অথবা</div>
+        <button class="otp-login-btn" onclick="showOTPStep()">📱 মোবাইল + OTP দিয়ে লগইন</button>
+        <div style="font-size:11px;color:var(--gr);text-align:center;margin-top:12px;line-height:1.6">
+          ডেমো: <b style="color:var(--p)">rahela / 123</b> বা <b style="color:var(--p)">karim / 123</b>
+        </div>
+      </div>
+
+      <!-- OTP login -->
+      <div id="otp-step" class="otp-step">
+        <div class="lf"><label>মোবাইল নম্বর</label><input type="tel" id="otp-phone" placeholder="01XXXXXXXXX" inputmode="numeric" maxlength="11"></div>
+        <div id="otp-input-row" style="display:none">
+          <div style="font-size:12px;color:var(--gr);margin-bottom:8px;text-align:center">📲 OTP কোড পাঠানো হয়েছে</div>
+          <div class="otp-row">
+            <input class="otp-in" id="otp1" maxlength="1" inputmode="numeric" oninput="otpNext(this,'otp2')">
+            <input class="otp-in" id="otp2" maxlength="1" inputmode="numeric" oninput="otpNext(this,'otp3')">
+            <input class="otp-in" id="otp3" maxlength="1" inputmode="numeric" oninput="otpNext(this,'otp4')">
+            <input class="otp-in" id="otp4" maxlength="1" inputmode="numeric" oninput="otpNext(this,null)">
+          </div>
+          <div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1.5px solid #86efac;border-radius:10px;padding:10px;margin-bottom:12px;font-size:11.5px;color:#065f46;text-align:center">
+            ডেমো OTP: <b style="font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:3px;display:block;color:#0369a1">1234</b>
+          </div>
+          <button class="login-btn" onclick="verifyOTP()">✅ OTP যাচাই করুন</button>
+        </div>
+        <button id="otp-send-btn" class="login-btn" onclick="sendOTP()" style="margin-bottom:10px">📲 OTP পাঠান</button>
+        <button class="otp-login-btn" onclick="showUPStep()">← পাসওয়ার্ড দিয়ে লগইন</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── APP ─── -->
+<div id="app">
+  <!-- Topbar -->
+  <div class="staff-topbar">
+    <button class="st-back" id="st-back" onclick="goBack()">←</button>
+    <div class="st-avatar" id="st-avatar">R</div>
+    <div class="st-info">
+      <div class="st-name" id="st-name">রাহেলা বেগম</div>
+      <div class="st-role" id="st-role">পিকআপ স্টাফ · মিরপুর</div>
+    </div>
+    <div class="st-status-dot"></div>
+    <button class="st-logout" onclick="doLogout()">বের হন</button>
+  </div>
+
+  <!-- Content -->
+  <div class="staff-content" id="staff-content">
+
+    <!-- HOME -->
+    <div id="view-home">
+      <div class="home-header">
+        <div class="home-date" id="home-date"></div>
+        <div class="home-greet" id="home-greet">আজকের কাজের তালিকা</div>
+
+        <!-- Primary stats (4 cards) -->
+        <div class="home-stats" style="grid-template-columns:repeat(4,1fr)">
+          <div class="hs-card"><div class="hs-val" id="hs-total">0</div><div class="hs-lbl">মোট</div></div>
+          <div class="hs-card"><div class="hs-val" id="hs-pending">0</div><div class="hs-lbl">বাকি</div></div>
+          <div class="hs-card"><div class="hs-val" id="hs-done">0</div><div class="hs-lbl">সম্পন্ন</div></div>
+          <div class="hs-card"><div class="hs-val" id="hs-earn">৳0</div><div class="hs-lbl">আয়</div></div>
+        </div>
+
+        <!-- Duty timer + status -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:10px 13px;background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(34,197,94,.08));border:1px solid rgba(16,185,129,.25);border-radius:12px;backdrop-filter:blur(10px)">
+          <div style="display:flex;align-items:center;gap:9px">
+            <div style="width:10px;height:10px;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.25);animation:liveDot 2s ease-in-out infinite"></div>
+            <div>
+              <div style="font-size:11px;font-weight:800;color:#fff">🟢 অন-ডিউটি</div>
+              <div style="font-size:10px;color:rgba(186,230,253,.65);margin-top:1px">চেক-ইন: <span id="duty-checkin-time">—</span></div>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:18px;font-weight:900;color:#fff;font-family:'JetBrains Mono',monospace;letter-spacing:.5px" id="duty-timer">00:00:00</div>
+            <div style="font-size:9px;color:rgba(186,230,253,.65);font-weight:700;letter-spacing:.4px">কাজের সময়</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="order-section" style="padding-bottom:6px">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+          <div onclick="switchTab('history')" style="background:#fff;border:1.5px solid var(--bd);border-radius:12px;padding:11px 6px;text-align:center;cursor:pointer;transition:all .2s var(--ease);box-shadow:var(--shadow-sm)">
+            <div style="font-size:22px;margin-bottom:2px">📋</div>
+            <div style="font-size:10px;font-weight:800;color:var(--gr)">ইতিহাস</div>
+          </div>
+          <div onclick="switchTab('analytics')" style="background:#fff;border:1.5px solid var(--bd);border-radius:12px;padding:11px 6px;text-align:center;cursor:pointer;transition:all .2s var(--ease);box-shadow:var(--shadow-sm)">
+            <div style="font-size:22px;margin-bottom:2px">📊</div>
+            <div style="font-size:10px;font-weight:800;color:var(--gr)">বিশ্লেষণ</div>
+          </div>
+          <div onclick="refreshOrdersFromBackend().then(()=>{renderHome();showToast('🔄 রিফ্রেশ হয়েছে')})" style="background:#fff;border:1.5px solid var(--bd);border-radius:12px;padding:11px 6px;text-align:center;cursor:pointer;transition:all .2s var(--ease);box-shadow:var(--shadow-sm)">
+            <div style="font-size:22px;margin-bottom:2px">🔄</div>
+            <div style="font-size:10px;font-weight:800;color:var(--gr)">রিফ্রেশ</div>
+          </div>
+          <div onclick="switchTab('profile')" style="background:#fff;border:1.5px solid var(--bd);border-radius:12px;padding:11px 6px;text-align:center;cursor:pointer;transition:all .2s var(--ease);box-shadow:var(--shadow-sm)">
+            <div style="font-size:22px;margin-bottom:2px">👤</div>
+            <div style="font-size:10px;font-weight:800;color:var(--gr)">প্রোফাইল</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pickup orders -->
+      <div class="order-section" id="pickup-section" style="padding-top:8px">
+        <div class="sec-title">
+          🚴 পিকআপ অর্ডার
+          <span class="sec-badge" id="pickup-badge">0</span>
+        </div>
+        <div id="pickup-list"></div>
+      </div>
+
+      <!-- Delivery orders -->
+      <div class="order-section" id="delivery-section" style="padding-top:0">
+        <div class="sec-title">
+          🏠 ডেলিভারি অর্ডার
+          <span class="sec-badge" id="delivery-badge">0</span>
+        </div>
+        <div id="delivery-list"></div>
+      </div>
+    </div>
+
+    <!-- ORDER DETAIL -->
+    <div id="view-detail" style="display:none">
+      <div class="detail-view" id="detail-content"></div>
+    </div>
+
+    <!-- HISTORY -->
+    <div id="view-history" style="display:none">
+      <div class="order-section">
+        <div class="sec-title">
+          📋 আমার অর্ডার ইতিহাস
+          <span id="history-count" style="font-size:11px;color:var(--gr);font-weight:600">0 টি</span>
+        </div>
+        <!-- Filter pills -->
+        <div style="display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:4px">
+          <button class="hist-fpill active" data-f="all" onclick="filterHistory(this,'all')">সব</button>
+          <button class="hist-fpill" data-f="completed" onclick="filterHistory(this,'completed')">✅ সম্পন্ন</button>
+          <button class="hist-fpill" data-f="cancelled" onclick="filterHistory(this,'cancelled')">❌ বাতিল</button>
+        </div>
+        <style>
+          .hist-fpill{padding:7px 14px;background:#fff;border:1.5px solid var(--bd);border-radius:50px;font-size:11px;font-weight:800;color:var(--gr);cursor:pointer;white-space:nowrap;transition:all .2s var(--ease);font-family:inherit}
+          .hist-fpill.active{background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(14,165,233,.32)}
+        </style>
+        <div id="history-list"></div>
+      </div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div id="view-analytics" style="display:none">
+      <div class="home-header" style="padding:18px 16px 22px">
+        <div class="home-date" style="margin-bottom:4px">📊 পারফরম্যান্স রিপোর্ট</div>
+        <div class="home-greet" style="font-size:17px;margin-bottom:14px" id="ana-title">আপনার কাজের বিশ্লেষণ</div>
+        <div class="home-stats" style="grid-template-columns:repeat(3,1fr)">
+          <div class="hs-card"><div class="hs-val" id="ana-today-orders">0</div><div class="hs-lbl">আজকের অর্ডার</div></div>
+          <div class="hs-card"><div class="hs-val" id="ana-today-earn">৳0</div><div class="hs-lbl">আজকের আয়</div></div>
+          <div class="hs-card"><div class="hs-val" id="ana-success">0%</div><div class="hs-lbl">সফলতা</div></div>
+        </div>
+      </div>
+
+      <div class="order-section">
+        <!-- Weekly chart -->
+        <div style="background:#fff;border-radius:14px;padding:16px;box-shadow:var(--shadow);border:1px solid var(--bd);margin-bottom:14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div style="font-size:13px;font-weight:900;color:var(--txt2)">📈 ৭ দিনের অর্ডার</div>
+            <div style="font-size:10px;color:var(--gr);font-weight:700" id="ana-week-total">মোট: 0</div>
+          </div>
+          <div id="ana-week-chart" style="display:flex;align-items:flex-end;gap:6px;height:120px;padding:8px 0"></div>
+          <div id="ana-week-labels" style="display:flex;gap:6px;margin-top:6px"></div>
+        </div>
+
+        <!-- Performance metrics -->
+        <div class="sec-title">⚡ সামগ্রিক পারফরম্যান্স</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+          <div style="background:#fff;border-radius:13px;padding:14px;border:1px solid var(--bd);box-shadow:var(--shadow-sm)">
+            <div style="font-size:11px;color:var(--gr);font-weight:700">🎯 মোট সম্পন্ন</div>
+            <div style="font-size:24px;font-weight:900;color:var(--g);margin-top:5px;font-family:'JetBrains Mono',monospace" id="ana-total-done">0</div>
+          </div>
+          <div style="background:#fff;border-radius:13px;padding:14px;border:1px solid var(--bd);box-shadow:var(--shadow-sm)">
+            <div style="font-size:11px;color:var(--gr);font-weight:700">💰 মোট আয়</div>
+            <div style="font-size:24px;font-weight:900;color:var(--p);margin-top:5px;font-family:'JetBrains Mono',monospace" id="ana-total-earn">৳0</div>
+          </div>
+          <div style="background:#fff;border-radius:13px;padding:14px;border:1px solid var(--bd);box-shadow:var(--shadow-sm)">
+            <div style="font-size:11px;color:var(--gr);font-weight:700">⏱️ গড় সময়</div>
+            <div style="font-size:24px;font-weight:900;color:var(--o);margin-top:5px;font-family:'JetBrains Mono',monospace" id="ana-avg-time">— মি.</div>
+          </div>
+          <div style="background:#fff;border-radius:13px;padding:14px;border:1px solid var(--bd);box-shadow:var(--shadow-sm)">
+            <div style="font-size:11px;color:var(--gr);font-weight:700">⭐ রেটিং</div>
+            <div style="font-size:24px;font-weight:900;color:var(--o2);margin-top:5px;font-family:'JetBrains Mono',monospace" id="ana-rating">—</div>
+          </div>
+        </div>
+
+        <!-- Order type breakdown -->
+        <div class="sec-title">🔍 অর্ডার বিভাজন</div>
+        <div style="background:#fff;border-radius:13px;padding:14px;border:1px solid var(--bd);box-shadow:var(--shadow-sm);margin-bottom:14px">
+          <div id="ana-breakdown"></div>
+        </div>
+
+        <!-- Recent activity timeline -->
+        <div class="sec-title">🕐 সাম্প্রতিক কার্যকলাপ</div>
+        <div id="ana-activity" style="background:#fff;border-radius:13px;padding:14px;border:1px solid var(--bd);box-shadow:var(--shadow-sm)"></div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="view-profile" style="display:none">
+      <div class="profile-card">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+          <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900" id="prof-avatar">R</div>
+          <div>
+            <div style="font-size:18px;font-weight:900" id="prof-name">রাহেলা বেগম</div>
+            <div style="font-size:11px;color:var(--gr)" id="prof-role">পিকআপ স্টাফ</div>
+            <div style="font-size:11px;color:var(--gr)" id="prof-zone">মিরপুর জোন</div>
+          </div>
+        </div>
+        <div class="dv-row"><span class="dv-label">মোবাইল</span><span class="dv-val" id="prof-phone">01711111111</span></div>
+        <div class="dv-row"><span class="dv-label">ইউজারনেম</span><span class="dv-val" id="prof-user">rahela</span></div>
+        <div class="dv-row"><span class="dv-label">জয়েনিং</span><span class="dv-val">জানুয়ারি ২০২৪</span></div>
+        <div class="perf-grid">
+          <div class="pg-card"><div class="pgc-val" id="perf-total">0</div><div class="pgc-lbl">মোট অর্ডার</div></div>
+          <div class="pg-card"><div class="pgc-val" id="perf-done">0</div><div class="pgc-lbl">সম্পন্ন</div></div>
+          <div class="pg-card"><div class="pgc-val" id="perf-rating">4.8</div><div class="pgc-lbl">রেটিং</div></div>
+        </div>
+        <div class="profile-card" style="margin-top:14px">
+          <div style="font-size:14px;font-weight:900;margin-bottom:10px">💰 আয়ের তথ্য</div>
+          <div style="font-size:28px;font-weight:900;color:var(--g);text-align:center;margin:10px 0" id="perf-earnings">৳0</div>
+          <button onclick="checkoutStaff()" style="width:100%;padding:12px;background:var(--r);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;margin-top:14px">🚪 চেক-আউট করুন</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /staff-content -->
+
+  <!-- Tab Bar -->
+  <div class="tab-bar">
+    <div class="tab-item active" id="tab-home" onclick="switchTab('home')">
+      <div class="tab-icon">🏠</div>
+      <div>হোম</div>
+      <div class="tab-badge" id="home-tab-badge" style="display:none">0</div>
+    </div>
+    <div class="tab-item" id="tab-history" onclick="switchTab('history')">
+      <div class="tab-icon">📋</div>
+      <div>ইতিহাস</div>
+    </div>
+    <div class="tab-item" id="tab-analytics" onclick="switchTab('analytics')">
+      <div class="tab-icon">📊</div>
+      <div>বিশ্লেষণ</div>
+    </div>
+    <div class="tab-item" id="tab-profile" onclick="switchTab('profile')">
+      <div class="tab-icon">👤</div>
+      <div>প্রোফাইল</div>
+    </div>
+  </div>
+</div>
+
+<!-- Map Modal -->
+<div class="map-modal" id="map-modal">
+  <div class="map-sheet">
+    <div class="map-sheet-hdr">
+      <div class="map-sheet-title">🗺️ নেভিগেশন</div>
+      <button class="map-close" onclick="closeMapModal()">✕</button>
+    </div>
+    <div class="map-iframe-wrap">
+      <iframe id="map-iframe" src="about:blank" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="map-actions">
+      <button class="map-action-btn" style="background:linear-gradient(135deg,#1a73e8,#4285f4);color:#fff" onclick="openExternalMap()">
+        🗺️ Google Maps-এ খুলুন
+      </button>
+      <button class="map-action-btn" style="background:linear-gradient(135deg,#25d366,#22c55e);color:#fff" onclick="waContact()">
+        📲 ক্লায়েন্টকে WhatsApp করুন
+      </button>
+      <button class="map-action-btn" style="background:var(--lgr);border:1px solid var(--bd);color:var(--gr)" onclick="callClient()">
+        📞 কল করুন
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Confirmation Modal — shown before marking delivery completed -->
+<div id="payment-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(4px);z-index:9998;align-items:center;justify-content:center;padding:18px">
+  <div style="background:#fff;border-radius:22px;width:100%;max-width:420px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:revPop .35s var(--ease)">
+    <style>@keyframes revPop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}</style>
+    <div style="background:linear-gradient(135deg,#059669,#10b981);color:#fff;padding:20px 18px;display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <div style="font-size:16px;font-weight:900">💰 পেমেন্ট রিসিভ কনফার্ম</div>
+        <div style="font-size:10.5px;opacity:.85;margin-top:3px">অর্ডার <span id="pm-mod-id">—</span></div>
+      </div>
+      <button onclick="closePaymentConfirmModal()" style="background:rgba(255,255,255,.18);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer">✕</button>
+    </div>
+    <div style="padding:18px">
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:14px 16px;margin-bottom:14px">
+        <div style="font-size:10.5px;color:#065f46;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px">পেমেন্ট বিবরণ</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-size:12.5px;color:#374151">💳 পদ্ধতি</span>
+          <span id="pm-method" style="font-size:13px;font-weight:800;color:#1e293b">—</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1.5px solid rgba(101,163,13,.18)">
+          <span style="font-size:12.5px;color:#374151;font-weight:700">💰 পরিমাণ</span>
+          <span id="pm-amount" style="font-size:18px;font-weight:900;color:#059669;font-family:'JetBrains Mono',monospace">৳০</span>
+        </div>
+      </div>
+
+      <!-- For non-COD: ask for transaction ID -->
+      <div id="pm-txn-wrap" style="display:none;margin-bottom:12px">
+        <label style="font-size:11.5px;color:var(--gr);font-weight:700;display:block;margin-bottom:5px">📝 Transaction ID (ঐচ্ছিক)</label>
+        <input type="text" id="pm-txn-id" placeholder="যেমন: BK8XQ4M2P9" style="width:100%;padding:11px 13px;border:1.5px solid var(--bd);border-radius:9px;font-family:'JetBrains Mono',monospace;font-size:13px;outline:none">
+      </div>
+
+      <!-- Optional notes -->
+      <div style="margin-bottom:14px">
+        <label style="font-size:11.5px;color:var(--gr);font-weight:700;display:block;margin-bottom:5px">📋 মন্তব্য (ঐচ্ছিক)</label>
+        <textarea id="pm-note" placeholder="যেমন: ৳৫০ ছাড় দেওয়া হয়েছে" rows="2" style="width:100%;padding:10px 13px;border:1.5px solid var(--bd);border-radius:9px;font-size:12.5px;outline:none;resize:none;font-family:inherit"></textarea>
+      </div>
+
+      <div id="pm-hint" style="background:#fffbeb;border-left:3px solid #f59e0b;padding:9px 12px;border-radius:6px;font-size:11px;color:#92400e;margin-bottom:14px;line-height:1.5">
+        ⚠️ কাস্টমার থেকে পেমেন্ট গ্রহণ করুন, তারপর "পেমেন্ট পেয়েছি" বাটনে চাপ দিয়ে ডেলিভারি সম্পন্ন করুন।
+      </div>
+
+      <button onclick="confirmPaymentReceived()" style="width:100%;background:linear-gradient(135deg,#059669,#047857);color:#fff;border:none;padding:14px;border-radius:11px;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 6px 18px rgba(5,150,105,.32);transition:.2s">✓ পেমেন্ট পেয়েছি — ডেলিভারি সম্পন্ন করুন</button>
+      <button onclick="closePaymentConfirmModal()" style="width:100%;background:none;border:none;color:var(--gr);font-family:inherit;font-size:12px;cursor:pointer;margin-top:8px;font-weight:600;padding:8px">পরে করি</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pickup Photo Modal -->
+<div id="photo-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(4px);z-index:9998;align-items:flex-end;justify-content:center;padding:0">
+  <div style="background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;animation:slideUp .3s var(--ease)">
+    <div style="background:linear-gradient(135deg,#071e38,#0369a1);color:#fff;padding:18px 16px;display:flex;align-items:center;justify-content:space-between;border-radius:22px 22px 0 0">
+      <div>
+        <div style="font-size:15px;font-weight:900">📸 কাপড়ের প্রমাণ ছবি</div>
+        <div style="font-size:10.5px;opacity:.75;margin-top:2px" id="ph-mod-sub">অর্ডার <span id="ph-mod-id">—</span></div>
+      </div>
+      <button onclick="closePhotoModal()" style="background:rgba(255,255,255,.15);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer">✕</button>
+    </div>
+
+    <div style="padding:16px">
+      <div style="background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(245,158,11,.05));border:1px solid rgba(245,158,11,.25);border-radius:11px;padding:11px 13px;font-size:11.5px;color:var(--od);margin-bottom:14px;font-weight:600;line-height:1.5">
+        💡 কাপড়ের অবস্থা, পরিমাণ ও কোনো দাগ-চিহ্ন থাকলে স্পষ্টভাবে ছবি তুলুন। এই ছবি অ্যাডমিন ও কাস্টমার দেখতে পাবে।
+      </div>
+
+      <!-- Camera capture -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+        <label style="background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;padding:13px;border-radius:12px;font-size:13px;font-weight:900;cursor:pointer;text-align:center;box-shadow:0 4px 14px rgba(14,165,233,.32);transition:all .2s var(--ease);display:flex;align-items:center;justify-content:center;gap:7px">
+          📷 ক্যামেরা
+          <input type="file" accept="image/*" capture="environment" onchange="onPickupPhotoSelect(event)" style="display:none">
+        </label>
+        <label style="background:linear-gradient(135deg,#8b5cf6,#a78bfa);color:#fff;padding:13px;border-radius:12px;font-size:13px;font-weight:900;cursor:pointer;text-align:center;box-shadow:0 4px 14px rgba(139,92,246,.32);transition:all .2s var(--ease);display:flex;align-items:center;justify-content:center;gap:7px">
+          🖼️ গ্যালারি
+          <input type="file" accept="image/*" multiple onchange="onPickupPhotoSelect(event)" style="display:none">
+        </label>
+      </div>
+
+      <!-- Photo grid -->
+      <div id="ph-thumbs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;min-height:80px"></div>
+      <div id="ph-empty" style="text-align:center;padding:24px 14px;color:var(--gr);font-size:12px;font-weight:600">
+        📸 কোনো ছবি যোগ হয়নি — উপরের বাটন চাপুন
+      </div>
+
+      <!-- Optional note -->
+      <textarea id="ph-note" placeholder="ঐচ্ছিক: কাপড়ের সংখ্যা বা বিশেষ মন্তব্য..." rows="2"
+        style="width:100%;border:1.5px solid var(--bd);border-radius:11px;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;resize:none;background:var(--bg2);color:var(--txt);margin-bottom:12px"></textarea>
+
+      <!-- Action buttons -->
+      <div style="display:flex;gap:9px">
+        <button onclick="closePhotoModal()" style="flex:1;background:var(--lgr);color:var(--gr);border:none;padding:13px;border-radius:11px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit">পরে করব</button>
+        <button id="ph-submit-btn" onclick="submitPickupPhotos()" style="flex:2;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;border:none;padding:13px;border-radius:11px;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(16,185,129,.32)">✓ ছবি সংরক্ষণ ও পিকআপ নিশ্চিত</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── API ENDPOINT (must be first - referenced by IIFE below) ──
+const API_BASE = window.DHOLAI_API || 'http://localhost:3000/api';
+
+// ── fetchSafe: centralized fetch wrapper with timeout + auth-expiry hook ──
+async function fetchSafe(url, opts = {}, { timeoutMs = 15000, json = true } = {}) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { ...opts, signal: ctrl.signal });
+    if (res.status === 401) window.dispatchEvent(new CustomEvent('dhl-auth-expired'));
+    if (!res.ok) {
+      let detail = ''; try { detail = (await res.text()).slice(0, 120); } catch {}
+      throw new Error('HTTP ' + res.status + (detail ? ': ' + detail : ''));
+    }
+    return json ? await res.json() : res;
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('Request timed out after ' + (timeoutMs/1000) + 's');
+    throw e;
+  } finally {
+    clearTimeout(t);
+  }
+}
+window.fetchSafe = fetchSafe;
+
+// ── AUTH HELPERS ──
+let AUTH_TOKEN = null;
+function authHeaders() {
+  return AUTH_TOKEN
+    ? { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + AUTH_TOKEN }
+    : { 'Content-Type': 'application/json' };
+}
+
+const DB = {
+  data: {},
+  getItem(key) { return this.data[key] || null; },
+  setItem(key, val) {
+    this.data[key] = val;
+    this.sync(key, val);
+  },
+  removeItem(key) { delete this.data[key]; },
+  clear() { this.data = {}; },
+
+  // Asynchronous background sync (requires AUTH_TOKEN for PUT/POST)
+  sync(key, val) {
+    if(!val || !AUTH_TOKEN) return;
+    try {
+      let endpoint;
+      if(key==='dhl-orders') endpoint='/orders';
+      else if(key==='dhl-users') endpoint='/users';
+      else if(key==='dhl-reviews') endpoint='/reviews';
+      else if(key==='dhl-coupons') endpoint='/coupons';
+      else if(key==='dhl-offers') endpoint='/offers';
+      else if(key==='dhl-store-products') endpoint='/inventorys';
+      else if(key==='dhl-store-orders') endpoint='/store-orders';
+      else if(key==='dhl-pricing') endpoint='/prices';
+
+      if(endpoint) {
+        const items = JSON.parse(val);
+        if(Array.isArray(items)) {
+           items.forEach(item => {
+              const id = item.id || item.userId || item.phone;
+              if(!id) return;
+              fetch(`${API_BASE}${endpoint}/${id}`)
+                .then(r => r.ok
+                  ? fetch(`${API_BASE}${endpoint}/${id}`, {method:'PUT', headers:authHeaders(), body:JSON.stringify(item)})
+                  : fetch(`${API_BASE}${endpoint}`, {method:'POST', headers:authHeaders(), body:JSON.stringify(item)}))
+                .catch(e => console.log('Sync err', e));
+           });
+        }
+      }
+    }catch(e){}
+  }
+};
+window.DB = DB;
+
+// Load initial data synchronously from API (blocking) to populate DB.data
+// Since top-level await is not always supported inside classic scripts, we wrap in IIFE
+(async function initAppGlobalDB() {
+  const fetchSafe = async (url) => {
+      const res = await fetch(url);
+      if(!res.ok) {
+          console.warn('API error:', url, res.status);
+          return [];
+      }
+      return res.json();
+  };
+  try {
+     const [orders, users, reviews, coupons, offers, inventorys, storeorders, prices] = await Promise.all([
+       fetchSafe(API_BASE+'/orders'),
+       fetchSafe(API_BASE+'/users'),
+       fetchSafe(API_BASE+'/reviews'),
+       fetchSafe(API_BASE+'/coupons'),
+       fetchSafe(API_BASE+'/offers'),
+       fetchSafe(API_BASE+'/inventorys'),
+       fetchSafe(API_BASE+'/store-orders'),
+       fetchSafe(API_BASE+'/prices')
+     ]);
+     DB.data['dhl-orders'] = JSON.stringify(orders);
+     DB.data['dhl-users'] = JSON.stringify(users);
+     DB.data['dhl-reviews'] = JSON.stringify(reviews);
+     DB.data['dhl-coupons'] = JSON.stringify(coupons);
+     DB.data['dhl-offers'] = JSON.stringify(offers);
+     DB.data['dhl-store-products'] = JSON.stringify(inventorys);
+     DB.data['dhl-store-orders'] = JSON.stringify(storeorders);
+     DB.data['dhl-pricing'] = JSON.stringify(prices);
+  } catch(e) {
+     console.error("❌ Dholai Database Sync failed", e);
+  }
+})();
+
+
+
+
+// ══════════════════════════════════════
+// DHOLAI API BASE SETUP (declared at top of script)
+// ══════════════════════════════════════
+
+(async function initApiSync() {
+  // 1. Fetch initial state from API
+  try {
+     const [oRes] = await Promise.all([
+        fetch(API_BASE+'/orders', {cache:'no-store'})
+     ]);
+     if(oRes.ok) {
+        const orders = await oRes.json();
+        if (orders.length) DB.setItem('dhl-orders', JSON.stringify(orders));
+     }
+  } catch(e) { console.error('Failed to sync with MongoDB', e); }
+
+  // 2. Intercept setItem to sync back
+  const _setItem = localStorage.setItem.bind(localStorage);
+  let prevOrders = JSON.parse(DB.getItem('dhl-orders') || '[]');
+  
+  localStorage.setItem = function(k, v) {
+     _setItem(k, v);
+     try {
+       if (k === 'dhl-orders') {
+          const newOrders = JSON.parse(v);
+          newOrders.forEach(no => {
+             const old = prevOrders.find(o => o.id === no.id);
+             if (!old) fetch(API_BASE+'/orders', {method:'POST', body:JSON.stringify(no), headers:{'Content-Type':'application/json'}}).catch(e=>console.warn('Order POST sync failed:', no.id, e.message));
+             else if (JSON.stringify(old) !== JSON.stringify(no)) fetch(API_BASE+'/orders/'+no.id, {method:'PUT', body:JSON.stringify(no), headers:{'Content-Type':'application/json'}}).catch(e=>console.warn('Order PUT sync failed:', no.id, e.message));
+          });
+          prevOrders = newOrders;
+       }
+     } catch(e) {}
+  };
+})();
+
+// ══════════════════════════════════════
+// DHOLAI CROSS-APP DATA BRIDGE
+// ══════════════════════════════════════
+// Unified DataBridge — BroadcastChannel for true cross-tab sync within same browser
+const DataBridge = {
+  SHARED_KEYS: {
+    ORDERS: 'dhl-orders', USERS: 'dhl-users', DRIVERS: 'dhl-drivers',
+    STORES: 'dhl-stores', ZONES: 'dhl-zones', PRODUCTS: 'dhl-store-products',
+    COUPONS: 'dhl-coupons', OFFERS: 'dhl-offers', INVENTORY: 'dhl-inventory',
+    STORE_ORDERS: 'dhl-store-orders', REVIEWS: 'dhl-reviews', SESSION: 'dhl-session'
+  },
+  _ch: (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('dhl-data') : null,
+  syncData(key, data) {
+    DB.setItem(key, typeof data === 'string' ? data : JSON.stringify(data));
+    const payload = { key, data };
+    window.dispatchEvent(new CustomEvent('dhl-data-changed', { detail: payload }));
+    if (this._ch) { try { this._ch.postMessage(payload); } catch {} }
+  },
+  getData(key) {
+    try { return JSON.parse(DB.getItem(key) || '[]'); } catch { return []; }
+  },
+  onDataChange(callback) {
+    window.addEventListener('dhl-data-changed', (e) => callback(e.detail.key, e.detail.data));
+    if (this._ch) this._ch.addEventListener('message', (e) => {
+      if (!e.data || !e.data.key) return;
+      DB.setItem(e.data.key, typeof e.data.data === 'string' ? e.data.data : JSON.stringify(e.data.data));
+      callback(e.data.key, e.data.data);
+    });
+  }
+};
+window.DataBridge = DataBridge;
+
+// ── STAFF DATA ──
+const DEFAULT_STAFF_DB=[
+  {user:'rahela',pass:'123',name:'রাহেলা বেগম',role:'পিকআপ স্টাফ',zone:'মিরপুর',phone:'01711111111',status:'active'},
+  {user:'karim',pass:'123',name:'করিম মিয়া',role:'ড্রাইভার',zone:'গুলশান',phone:'01722222222',status:'active'},
+  {user:'suman',pass:'123',name:'সুমন হোসেন',role:'ড্রাইভার',zone:'ধানমন্ডি',phone:'01733333333',status:'active'},
+  {user:'nazma',pass:'123',name:'নাজমা খাতুন',role:'পিকআপ স্টাফ',zone:'উত্তরা',phone:'01744444444',status:'active'},
+];
+const ORDERS_KEY=DataBridge.SHARED_KEYS.ORDERS;
+const STAFF_KEY='dhl-staff-db';
+const ATTENDANCE_KEY='dhl-attendance';
+const PERFORMANCE_KEY='dhl-performance';
+let currentStaff=null,currentOrderId=null,mapAddr='',mapPhone='';
+let staffAttendance={},staffPerformance={};
+
+// STATUS CONFIG
+const STATUS_STEPS=['pending','pickup','washing','delivered','completed'];
+const NEXT_STATUS={
+  pending:{label:'পিকআপ নিশ্চিত করুন',next:'pickup',cls:'btn-pickup',icon:'🚴'},
+  pickup:{label:'কাপড় রিসিভ করলাম',next:'washing',cls:'btn-received',icon:'👕'},
+  washing:{label:'ডেলিভারি শুরু করুন',next:'delivered',cls:'btn-delivery',icon:'🚚'},
+  delivered:{label:'ডেলিভারি কমপ্লিট',next:'completed',cls:'btn-done',icon:'✅'},
+};
+// Store orders skip pickup/washing entirely — just deliver
+const NEXT_STATUS_STORE={
+  pending:{label:'ডেলিভারি শুরু করুন',next:'delivered',cls:'btn-delivery',icon:'🚚'},
+  delivered:{label:'ডেলিভারি কমপ্লিট',next:'completed',cls:'btn-done',icon:'✅'},
+};
+function nextStatusFor(o){
+  if (!o) return null;
+  return (o.source === 'store' ? NEXT_STATUS_STORE : NEXT_STATUS)[o.status];
+}
+
+// ── STAFF MANAGEMENT ──
+function getStaffDB(){
+  const stored=DB.getItem(STAFF_KEY);
+  if(!stored){
+    DB.setItem(STAFF_KEY,JSON.stringify(DEFAULT_STAFF_DB));
+    return DEFAULT_STAFF_DB;
+  }
+  return JSON.parse(stored);
+}
+
+function saveStaffDB(staff){
+  DB.setItem(STAFF_KEY,JSON.stringify(staff));
+}
+
+function getAttendance(){
+  const data=DB.getItem(ATTENDANCE_KEY);
+  return data?JSON.parse(data):{};
+}
+
+function saveAttendance(att){
+  DB.setItem(ATTENDANCE_KEY,JSON.stringify(att));
+  staffAttendance=att;
+}
+
+function getPerformance(){
+  const data=DB.getItem(PERFORMANCE_KEY);
+  return data?JSON.parse(data):{};
+}
+
+function savePerformance(perf){
+  DB.setItem(PERFORMANCE_KEY,JSON.stringify(perf));
+  staffPerformance=perf;
+}
+
+// ── ORDERS ──
+// Returns orders from cache only — empty array if none (does NOT auto-populate demo).
+function getOrders(){
+  try { return JSON.parse(DB.getItem(ORDERS_KEY)||'[]'); } catch { return []; }
+}
+
+function saveOrders(orders){
+  DB.setItem(ORDERS_KEY,JSON.stringify(orders));
+}
+
+// Extract per-piece items from a customer-side order (cartItems object) or store-order (items array)
+function extractStaffOrderItems(o){
+  if (!o) return [];
+  // Customer-side regular order: cartItems is an object { id: { qty, n, svc, p } }
+  if (o.cartItems && typeof o.cartItems === 'object' && !Array.isArray(o.cartItems)) {
+    return Object.values(o.cartItems).map(ci => ({
+      name: ci.n || ci.name || '—',
+      svc:  ci.svc || '',
+      qty:  Number(ci.qty) || 0,
+      price:Number(ci.p ?? ci.price) || 0,
+      emoji:ci.e || ''
+    }));
+  }
+  // Store-order: items is an array { e, n, qty, price }
+  if (Array.isArray(o.items)) {
+    return o.items.map(i => ({
+      name: i.n || i.name || '—',
+      svc:  i.svc || 'store',
+      qty:  Number(i.qty) || 1,
+      price:Number(i.price || i.p) || 0,
+      emoji:i.e || ''
+    }));
+  }
+  return [];
+}
+
+// Normalize differences between customer/admin field names
+function normalizeStaffOrder(o){
+  if(!o) return o;
+  o.addr = o.addr || o.address || '';
+  o.svc  = o.svc  || (Array.isArray(o.services) ? o.services.join(' + ') : (o.services || ''));
+  o.slot = o.slot || o.pickup || '';
+  o.zone = o.zone || (o.addr||'').split(',').pop()?.trim() || '';
+  o.pickupStaff = o.pickupStaff || '';
+  o.deliveryStaff = o.deliveryStaff || '';
+  return o;
+}
+
+// Normalize a StoreOrder so it can sit in the same list as regular orders
+function normalizeStoreOrder(so){
+  if(!so) return so;
+  // Map store-order status → staff workflow status
+  const statusMap = { pending:'pending', processing:'washing', delivered:'completed', cancelled:'cancelled' };
+  const itemSummary = Array.isArray(so.items)
+    ? so.items.map(i => `${i.e||''} ${i.n||''} ×${i.qty||1}`).join(', ')
+    : '';
+  return {
+    id:            so.id,
+    source:        'store',
+    name:          so.name || '',
+    phone:         so.phone || '',
+    addr:          so.address || so.addr || '',
+    svc:           '🛍️ স্টোর অর্ডার',
+    items:         so.items || [],
+    itemSummary,
+    slot:          so.slot || so.deliveryTime || '',
+    zone:          (so.address||'').split(',').pop()?.trim() || '',
+    pickupStaff:   '',                       // store orders have no pickup phase
+    deliveryStaff: so.deliveryStaff || '',
+    status:        statusMap[so.status || 'pending'] || 'pending',
+    amount:        Number(so.total)||0,
+    pay:           so.pay || '',
+    note:          so.note || '',
+    createdAt:     so.createdAt || null,
+    updatedAt:     so.updatedAt || null,
+    statusHistory: so.statusHistory || []
+  };
+}
+
+// Fetch fresh orders (+store-orders) from backend and update cache. Re-renders if changes.
+async function refreshOrdersFromBackend(){
+  try {
+    const [ordersRes, storeRes] = await Promise.all([
+      fetch(API_BASE + '/orders',       { cache:'no-store' }).catch(()=>null),
+      fetch(API_BASE + '/store-orders', { cache:'no-store' }).catch(()=>null)
+    ]);
+    if (!ordersRes || !ordersRes.ok) return false;
+
+    const regular = (await ordersRes.json()).map(normalizeStaffOrder);
+    let storeFlat = [];
+    if (storeRes && storeRes.ok) {
+      try { storeFlat = (await storeRes.json()).map(normalizeStoreOrder); }
+      catch { storeFlat = []; }
+    }
+    const merged = [...regular, ...storeFlat];
+    const before = DB.getItem(ORDERS_KEY) || '[]';
+    const after  = JSON.stringify(merged);
+    if (before !== after) {
+      DB.data[ORDERS_KEY] = after;  // skip sync to avoid loop
+      if (currentStaff && document.getElementById('page-home')?.style.display !== 'none') {
+        try { renderHome(); } catch(e) {}
+      }
+    }
+    return true;
+  } catch(e) { return false; }
+}
+
+function getMyOrders(){
+  const all = getOrders();
+  if (!currentStaff) return [];
+  const name = currentStaff.name;
+  return all.filter(o => o.pickupStaff === name || o.deliveryStaff === name).map(normalizeStaffOrder);
+}
+
+// ── AUTH ──
+async function doStaffLogin(){
+  const u=document.getElementById('s-user').value.trim().toLowerCase();
+  const p=document.getElementById('s-pass').value;
+  const err=document.getElementById('login-err');
+  try {
+    const res = await fetch(API_BASE+'/staff/login', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({user:u, pass:p})
+    });
+    const data = await res.json();
+    if(res.ok && data.success){
+      AUTH_TOKEN = data.token;
+      err.classList.remove('show');
+      staffAttendance=getAttendance();
+      staffPerformance=getPerformance();
+      loginSuccess(data.staff);
+    } else {
+      // Fallback: try local staffDB (offline mode)
+      const staffDB=getStaffDB();
+      const staff=staffDB.find(s=>s.user===u&&s.pass===p);
+      if(staff){
+        staffAttendance=getAttendance();
+        staffPerformance=getPerformance();
+        loginSuccess(staff);
+        showToast('⚠️ অফলাইন মোড — backend connect হয়নি');
+      } else {
+        err.textContent = data.message || '❌ ইউজারনেম বা পাসওয়ার্ড ভুল';
+        err.classList.add('show');
+      }
+    }
+  } catch(e) {
+    err.textContent = '❌ সার্ভারে সংযোগ হচ্ছে না';
+    err.classList.add('show');
+  }
+}
+document.getElementById('s-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doStaffLogin()});
+
+function showOTPStep(){
+  document.getElementById('up-step').style.display='none';
+  document.getElementById('otp-step').classList.add('active');
+  document.getElementById('login-err').classList.remove('show');
+}
+function showUPStep(){
+  document.getElementById('up-step').style.display='block';
+  document.getElementById('otp-step').classList.remove('active');
+}
+function sendOTP(){
+  const ph=document.getElementById('otp-phone').value.trim();
+  if(!ph||ph.length<11){showToast('❌ সঠিক মোবাইল নম্বর দিন');return}
+  document.getElementById('otp-input-row').style.display='block';
+  document.getElementById('otp-send-btn').style.display='none';
+  showToast('📲 OTP পাঠানো হয়েছে! (ডেমো: 1234)');
+  document.getElementById('otp1').focus();
+}
+function verifyOTP(){
+  const otp=['otp1','otp2','otp3','otp4'].map(id=>document.getElementById(id).value).join('');
+  if(otp==='1234'){
+    // Login first staff for demo
+    const staffDB=getStaffDB();
+    staffAttendance=getAttendance();
+    staffPerformance=getPerformance();
+    loginSuccess(staffDB[0]);
+  }else{
+    document.getElementById('login-err').classList.add('show');
+    document.getElementById('login-err').textContent='❌ ভুল OTP কোড। ডেমো OTP: 1234';
+  }
+}
+function otpNext(el,nextId){
+  el.classList.toggle('filled',el.value.length>0);
+  if(el.value&&nextId)document.getElementById(nextId).focus();
+}
+function loginSuccess(staff){
+  currentStaff=staff;
+  // Auto check-in
+  const today=new Date().toISOString().split('T')[0];
+  if(!staffAttendance[staff.name])staffAttendance[staff.name]={};
+  if(!staffAttendance[staff.name][today]){
+    staffAttendance[staff.name][today]={checkin:new Date().toISOString(),checkout:null,orders:0,earnings:0};
+    saveAttendance(staffAttendance);
+    showToast('✅ চেক-ইন সফল হয়েছে');
+  }
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app').classList.add('visible');
+  setupStaffUI();
+  // Pull fresh orders from backend before first render
+  refreshOrdersFromBackend().then(() => renderHome());
+  // Auto-refresh every 20s to pick up new admin assignments
+  if (window._staffOrderPoll) clearInterval(window._staffOrderPoll);
+  window._staffOrderPoll = setInterval(refreshOrdersFromBackend, 20000);
+  // Heartbeat: keep "online" flag fresh in MongoDB so admin sees real status
+  startStaffHeartbeat();
+  // Live GPS tracking — pushes coords to backend while on duty
+  startLocationTracking();
+  // SSE subscription — instant push when new order is assigned to this staff
+  startSseSubscription();
+}
+
+// ── LIVE GPS LOCATION TRACKING ──
+let _lastLocSent = 0;
+function startLocationTracking(){
+  if (!navigator.geolocation) { console.warn('Geolocation unsupported'); return; }
+  if (window._locWatchId != null) navigator.geolocation.clearWatch(window._locWatchId);
+  window._locWatchId = navigator.geolocation.watchPosition(
+    pos => {
+      const now = Date.now();
+      // Rate-limit: at most 1 POST per 30s
+      if (now - _lastLocSent < 30000) return;
+      _lastLocSent = now;
+      const { latitude: lat, longitude: lng } = pos.coords;
+      fetch(API_BASE + '/staff/location', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ user: currentStaff?.user, lat, lng })
+      }).catch(e => console.warn('Location push failed:', e.message));
+    },
+    err => console.warn('Geolocation error:', err.code, err.message),
+    { enableHighAccuracy: true, maximumAge: 20000, timeout: 30000 }
+  );
+}
+function stopLocationTracking(){
+  if (window._locWatchId != null) {
+    navigator.geolocation.clearWatch(window._locWatchId);
+    window._locWatchId = null;
+  }
+}
+
+// ── SSE LIVE NOTIFICATION SUBSCRIPTION ──
+function startSseSubscription(){
+  if (window._sse) { try { window._sse.close(); } catch {} }
+  const es = new EventSource(API_BASE + '/events');
+  window._sse = es;
+  es.addEventListener('order:new', (e) => {
+    try {
+      const o = JSON.parse(e.data);
+      const me = currentStaff?.name;
+      if (me && (o.pickupStaff === me || o.deliveryStaff === me)) {
+        showToast('🆕 নতুন অর্ডার অ্যাসাইন: ' + (o.id || ''), 5000);
+        refreshOrdersFromBackend().then(() => renderHome());
+      }
+    } catch {}
+  });
+  es.addEventListener('order:update', (e) => {
+    try {
+      const o = JSON.parse(e.data);
+      const me = currentStaff?.name;
+      if (me && (o.pickupStaff === me || o.deliveryStaff === me)) {
+        refreshOrdersFromBackend().then(() => renderHome());
+      }
+    } catch {}
+  });
+  es.onerror = () => { /* EventSource auto-reconnects; no action needed */ };
+}
+
+// ── ONLINE STATUS HEARTBEAT ──
+function startStaffHeartbeat(){
+  sendHeartbeat();   // immediate
+  if (window._staffHeartbeat) clearInterval(window._staffHeartbeat);
+  window._staffHeartbeat = setInterval(sendHeartbeat, 60000);  // every 60s
+}
+function sendHeartbeat(){
+  if (!currentStaff?.user) return;
+  fetch(API_BASE + '/staff/heartbeat', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ user: currentStaff.user })
+  }).catch(e => console.warn('Heartbeat failed:', e.message));
+}
+function sendLogoutBeacon(){
+  if (!currentStaff?.user) return;
+  const payload = JSON.stringify({ user: currentStaff.user });
+  // sendBeacon is reliable during unload
+  try {
+    const blob = new Blob([payload], { type: 'application/json' });
+    navigator.sendBeacon(API_BASE + '/staff/logout', blob);
+  } catch {
+    fetch(API_BASE + '/staff/logout', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: payload, keepalive: true
+    }).catch(e => console.warn('Logout beacon failed:', e.message));
+  }
+}
+window.addEventListener('beforeunload', sendLogoutBeacon);
+
+async function doLogout(){
+  sendLogoutBeacon();
+  if (window._staffHeartbeat) { clearInterval(window._staffHeartbeat); window._staffHeartbeat = null; }
+  if (window._staffOrderPoll) { clearInterval(window._staffOrderPoll); window._staffOrderPoll = null; }
+  stopLocationTracking();
+  if (window._sse) { try { window._sse.close(); } catch {} window._sse = null; }
+  setTimeout(() => location.reload(), 200);
+}
+function setupStaffUI(){
+  document.getElementById('st-avatar').textContent=currentStaff.name.charAt(0);
+  document.getElementById('st-name').textContent=currentStaff.name;
+  document.getElementById('st-role').textContent=currentStaff.role+' · '+currentStaff.zone;
+  document.getElementById('prof-avatar').textContent=currentStaff.name.charAt(0);
+  document.getElementById('prof-name').textContent=currentStaff.name;
+  document.getElementById('prof-role').textContent=currentStaff.role;
+  document.getElementById('prof-zone').textContent=currentStaff.zone+' জোন';
+  document.getElementById('prof-phone').textContent=currentStaff.phone;
+  document.getElementById('prof-user').textContent=currentStaff.user;
+  
+  const now=new Date();
+  const greet=now.getHours()<12?'সুপ্রভাত':now.getHours()<17?'বিকেলের শুভেচ্ছা':'সন্ধ্যার শুভেচ্ছা';
+  document.getElementById('home-greet').textContent=greet+', '+currentStaff.name.split(' ')[0]+'!';
+  const dateStr=now.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('home-date').textContent='📅 '+dateStr;
+  
+  // Update performance display
+  const perf=staffPerformance[currentStaff.name]||{completed:0,cancelled:0,earnings:0,rating:0};
+  if(document.getElementById('perf-total'))document.getElementById('perf-total').textContent=perf.completed||0;
+  if(document.getElementById('perf-done'))document.getElementById('perf-done').textContent=perf.completed||0;
+  if(document.getElementById('perf-rating'))document.getElementById('perf-rating').textContent=(perf.rating||4.8).toFixed(1);
+  if(document.getElementById('perf-earnings'))document.getElementById('perf-earnings').textContent='৳'+(perf.earnings||0).toLocaleString();
+}
+
+// ── RENDER HOME ──
+function renderHome(){
+  if (!currentStaff) return;
+  const myOrders = getMyOrders();
+  const name = currentStaff.name;
+  const today = new Date().toISOString().split('T')[0];
+
+  const pickupOrders = myOrders.filter(o => o.pickupStaff === name && ['pending','pickup'].includes(o.status));
+  // Delivery bucket also picks up store-orders (no pickup phase) that need delivery
+  const delivOrders  = myOrders.filter(o =>
+    (o.deliveryStaff === name && ['pending','washing','ready','delivered'].includes(o.status)) ||
+    (o.pickupStaff   === name && ['washing','ready','delivered'].includes(o.status))
+  );
+  const doneOrders   = myOrders.filter(o => o.status === 'completed');
+  const todayDone    = doneOrders.filter(o => (o.date || (o.createdAt||'').slice(0,10)) === today);
+  const all          = myOrders.filter(o => !['completed','cancelled'].includes(o.status));
+
+  // Today's earnings (10% commission)
+  const todayEarn = todayDone.reduce((s,o) => s + Math.round((Number(o.amount)||0) * 0.1), 0);
+
+  const set = (id,v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+  set('hs-total',   myOrders.length);
+  set('hs-pending', all.length);
+  set('hs-done',    doneOrders.length);
+  set('hs-earn',    '৳' + todayEarn);
+  set('pickup-badge',   pickupOrders.length);
+  set('delivery-badge', delivOrders.length);
+
+  // Tab badge
+  const pend = all.length;
+  const tabBadge = document.getElementById('home-tab-badge');
+  if (tabBadge) { tabBadge.textContent = pend; tabBadge.style.display = pend > 0 ? 'block' : 'none'; }
+
+  // Duty timer + check-in display
+  const att = (staffAttendance[name] || {})[today];
+  if (att && att.checkin) {
+    const t = new Date(att.checkin);
+    set('duty-checkin-time', t.toLocaleTimeString('bn-BD', { hour:'2-digit', minute:'2-digit' }));
+    startDutyTimer(t);
+  }
+
+  // Profile snapshot
+  set('perf-total', myOrders.length);
+  set('perf-done',  doneOrders.length);
+
+  // Render lists
+  renderOrderList('pickup-list',   pickupOrders);
+  renderOrderList('delivery-list', delivOrders);
+}
+
+// ── DUTY TIMER ──
+let dutyTimerInterval = null;
+function startDutyTimer(checkinDate) {
+  if (dutyTimerInterval) clearInterval(dutyTimerInterval);
+  const tick = () => {
+    const now = new Date();
+    const diff = Math.max(0, now - checkinDate);
+    const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+    const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+    const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    const el = document.getElementById('duty-timer');
+    if (el) el.textContent = `${h}:${m}:${s}`;
+  };
+  tick();
+  dutyTimerInterval = setInterval(tick, 1000);
+}
+
+function renderOrderList(containerId, orders, relevantStatuses){
+  const container=document.getElementById(containerId);
+  if(!orders.length){
+    container.innerHTML=`<div style="text-align:center;padding:24px;color:var(--gr)"><div style="font-size:36px;margin-bottom:8px">🎉</div><div style="font-size:12px;font-weight:600">সব কাজ সম্পন্ন!</div></div>`;
+    return;
+  }
+  container.innerHTML=orders.map(o=>buildOrderCard(o)).join('');
+}
+
+function buildOrderCard(o){
+  const ns=nextStatusFor(o);
+  const statusIdx=STATUS_STEPS.indexOf(o.status);
+  const dotsBars=STATUS_STEPS.slice(0,4).map((s,i)=>`<div class="osb-dot ${i<statusIdx?'done':i===statusIdx?'active':''}"></div>`).join('');
+  const isPriority=o.amount>1000;
+  return `<div class="order-card ${isPriority?'priority':''}" id="card-${o.id}">
+    <div class="oc-hdr">
+      <span class="oc-id">${o.id}</span>
+      <span class="oc-time">${o.slot}</span>
+    </div>
+    <div class="oc-name">${o.name}</div>
+    <div class="oc-addr"><span class="oc-addr-icon">📍</span>${o.addr}</div>
+    <span class="oc-svc-badge">${o.svc}</span>
+    ${(() => {
+      const pay = o.paymentLabel || o.pay || '💵 ক্যাশ অন ডেলিভারি';
+      const ps  = o.paymentStatus || (o.payment ? '' : 'unpaid');
+      const psMap = { paid:{l:'✓ পরিশোধিত',c:'#065f46',bg:'#d1fae5'}, unpaid:{l:'COD',c:'#92400e',bg:'#fef3c7'}, 'pending-verification':{l:'⏳ যাচাই',c:'#5b21b6',bg:'#ede9fe'} };
+      const tag = psMap[ps] ? `<span style="font-size:9px;font-weight:800;padding:1px 6px;border-radius:4px;color:${psMap[ps].c};background:${psMap[ps].bg};margin-left:5px">${psMap[ps].l}</span>` : '';
+      return `<span style="display:inline-flex;align-items:center;gap:5px;background:#eff6ff;color:#1e40af;font-size:10px;font-weight:700;padding:3px 8px;border-radius:50px;margin-left:6px;border:1px solid #bfdbfe">💳 ${pay}${tag}</span>`;
+    })()}
+    ${o.note?`<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:7px 10px;font-size:11px;color:#92400e;margin-bottom:8px;margin-top:8px">📝 ${o.note}</div>`:''}
+    ${(o.pickupPhotos||[]).length?`<div style="display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#ecfccb,#d9f99d);color:#3f6212;font-size:10px;font-weight:800;padding:3px 9px;border-radius:50px;margin-bottom:8px;margin-left:8px;border:1px solid rgba(101,163,13,.25)">📸 ${o.pickupPhotos.length} টি প্রমাণ ছবি</div>`:''}
+    <div class="oc-actions">
+      ${ns?`<button class="oc-btn ${ns.cls}" onclick="updateStatus('${o.id}','${ns.next}')">${ns.icon} ${ns.label}</button>`:'<div style="flex:1;font-size:11px;color:var(--g);font-weight:700;padding:10px;text-align:center">✅ সম্পন্ন</div>'}
+      <button class="oc-btn btn-map" onclick="openMap('${encodeURIComponent(o.addr)}','${o.phone}','${o.name}')">🗺️</button>
+      <button class="oc-btn btn-wa" onclick="whatsappClient('${o.phone}','${o.name}','${o.id}')">📲</button>
+    </div>
+    <div class="oc-status-bar">${dotsBars}</div>
+    <button class="oc-detail-btn" onclick="showDetail('${o.id}')">📋 বিস্তারিত দেখুন →</button>
+  </div>`;
+}
+
+// ══════════════════════════════════════
+// PICKUP PHOTO PROOF
+// ══════════════════════════════════════
+let photoModalOrderId = null;
+let photoModalNextStatus = null;
+let collectedPhotos = []; // {img, note}
+
+function openPickupPhotoModal(orderId, nextStatus){
+  photoModalOrderId = orderId;
+  photoModalNextStatus = nextStatus;
+  collectedPhotos = [];
+  document.getElementById('ph-mod-id').textContent = orderId;
+  document.getElementById('ph-note').value = '';
+  renderPhotoThumbs();
+  document.getElementById('photo-modal').style.display = 'flex';
+}
+
+function closePhotoModal(){
+  document.getElementById('photo-modal').style.display = 'none';
+  photoModalOrderId = null;
+  photoModalNextStatus = null;
+  collectedPhotos = [];
+}
+
+function renderPhotoThumbs(){
+  const wrap = document.getElementById('ph-thumbs');
+  const empty = document.getElementById('ph-empty');
+  if (!collectedPhotos.length) {
+    wrap.innerHTML = '';
+    empty.style.display = '';
+    return;
+  }
+  empty.style.display = 'none';
+  wrap.innerHTML = collectedPhotos.map((p,i) => `
+    <div style="position:relative;border-radius:10px;overflow:hidden;border:2px solid var(--bd);aspect-ratio:1/1;background:var(--lgr)">
+      <img src="${p.img}" style="width:100%;height:100%;object-fit:cover" alt="photo ${i+1}">
+      <button onclick="removePhoto(${i})" style="position:absolute;top:4px;right:4px;background:rgba(220,38,38,.92);color:#fff;border:none;width:22px;height:22px;border-radius:50%;font-size:11px;cursor:pointer;font-weight:900">✕</button>
+      <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font-size:9px;padding:2px 6px;text-align:center;font-weight:700">📷 ${i+1}</div>
+    </div>
+  `).join('');
+}
+
+function removePhoto(i){
+  collectedPhotos.splice(i, 1);
+  renderPhotoThumbs();
+}
+
+function onPickupPhotoSelect(event){
+  const files = Array.from(event.target.files || []);
+  if (!files.length) return;
+  if (collectedPhotos.length + files.length > 8) {
+    showToast('❌ সর্বোচ্চ ৮ টি ছবি যোগ করতে পারবেন');
+    event.target.value = '';
+    return;
+  }
+  let processed = 0;
+  files.forEach(file => {
+    if (file.size > 5 * 1024 * 1024) {
+      showToast(`❌ "${file.name}" 5MB-এর বেশি — স্কিপ করা হলো`);
+      processed++;
+      if (processed === files.length) renderPhotoThumbs();
+      return;
+    }
+    // Compress to ~max 800px for upload efficiency
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 800;
+        let { width, height } = img;
+        if (width > max || height > max) {
+          if (width > height) { height = Math.round(height * max / width); width = max; }
+          else { width = Math.round(width * max / height); height = max; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+        collectedPhotos.push({ img: dataUrl });
+        processed++;
+        if (processed === files.length) renderPhotoThumbs();
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+  event.target.value = '';
+}
+
+async function submitPickupPhotos(){
+  if (!photoModalOrderId) return;
+  if (!collectedPhotos.length) {
+    if (!confirm('কোনো ছবি যোগ করা হয়নি। তবু পিকআপ নিশ্চিত করবেন?')) return;
+  }
+  const btn = document.getElementById('ph-submit-btn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ আপলোড হচ্ছে...'; }
+
+  const note = document.getElementById('ph-note').value.trim();
+  const nowIso = new Date().toISOString();
+  const photoEntries = collectedPhotos.map((p, i) => ({
+    img:  p.img,
+    note: i === 0 ? note : '',
+    by:   currentStaff?.name || 'স্টাফ',
+    at:   nowIso
+  }));
+
+  const orders = getOrders();
+  const o = orders.find(x => x.id === photoModalOrderId);
+  if (o) {
+    o.pickupPhotos = [...(o.pickupPhotos || []), ...photoEntries];
+    saveOrders(orders);
+    // Push photos + status to backend
+    try {
+      await fetch(API_BASE + '/orders/' + photoModalOrderId, {
+        method: 'PUT',
+        headers: authHeaders(),
+        body: JSON.stringify({ pickupPhotos: o.pickupPhotos })
+      });
+    } catch (e) { console.warn('Photo upload failed:', e.message); }
+  }
+
+  const nextStatus = photoModalNextStatus;
+  closePhotoModal();
+  if (nextStatus) {
+    showToast(`📸 ${photoEntries.length} টি ছবি সংরক্ষিত হয়েছে`);
+    await updateStatus(photoModalOrderId || (o && o.id), nextStatus, true /* skipPhotoCheck */);
+  }
+  if (btn) { btn.disabled = false; btn.textContent = '✓ ছবি সংরক্ষণ ও পিকআপ নিশ্চিত'; }
+}
+
+// ══════════════════════════════════════
+// PAYMENT CONFIRMATION (before "completed")
+// ══════════════════════════════════════
+let pmModalOrderId = null;
+
+function openPaymentConfirmModal(orderId){
+  const o = getOrders().find(x => x.id === orderId);
+  if (!o) { showToast('❌ অর্ডার পাওয়া যায়নি'); return; }
+  pmModalOrderId = orderId;
+  document.getElementById('pm-mod-id').textContent  = orderId;
+  document.getElementById('pm-method').textContent  = o.paymentLabel || o.pay || '💵 ক্যাশ অন ডেলিভারি';
+  document.getElementById('pm-amount').textContent  = '৳' + (Number(o.amount)||0).toLocaleString('bn-BD');
+  document.getElementById('pm-txn-id').value = '';
+  document.getElementById('pm-note').value   = '';
+  // Show txn-ID field for mobile-banking / card payments only
+  const isMobile = ['bkash','nagad','rocket','card'].includes(o.payment);
+  document.getElementById('pm-txn-wrap').style.display = isMobile ? '' : 'none';
+  // Tailor the hint per payment type
+  const hint = document.getElementById('pm-hint');
+  if (o.payment === 'cod' || !o.payment) {
+    hint.innerHTML = '⚠️ কাস্টমার থেকে নগদ টাকা গ্রহণ করুন, তারপর নিচের বাটনে চাপ দিন।';
+  } else if (o.payment === 'card') {
+    hint.innerHTML = '⚠️ POS machine-এ কার্ড swipe করুন। সফল হলে Transaction ID লিখে কনফার্ম করুন।';
+  } else {
+    hint.innerHTML = '⚠️ ' + (o.paymentLabel||'মোবাইল ব্যাংকিং') + ' এ Send Money নিশ্চিত হয়ে Transaction ID লিখুন।';
+  }
+  document.getElementById('payment-modal').style.display = 'flex';
+}
+
+function closePaymentConfirmModal(){
+  document.getElementById('payment-modal').style.display = 'none';
+  pmModalOrderId = null;
+}
+
+async function confirmPaymentReceived(){
+  const orderId = pmModalOrderId;
+  if (!orderId) return;
+  const orders = getOrders();
+  const o = orders.find(x => x.id === orderId);
+  if (!o) { showToast('❌ অর্ডার পাওয়া যায়নি'); closePaymentConfirmModal(); return; }
+
+  const txnId = document.getElementById('pm-txn-id').value.trim();
+  const note  = document.getElementById('pm-note').value.trim();
+  o.paymentStatus    = 'paid';
+  o.paymentReceivedAt = new Date().toISOString();
+  o.paymentReceivedBy = currentStaff?.name || '';
+  if (txnId) o.paymentTxnId = txnId;
+  if (note)  o.paymentNote  = note;
+
+  // Sync payment fields to backend BEFORE marking complete
+  const isStore  = o.source === 'store';
+  const endpoint = isStore ? '/store-orders/' : '/orders/';
+  try {
+    await fetch(API_BASE + endpoint + orderId, {
+      method: 'PUT',
+      headers: authHeaders(),
+      body: JSON.stringify({
+        paymentStatus:      o.paymentStatus,
+        paymentReceivedAt:  o.paymentReceivedAt,
+        paymentReceivedBy:  o.paymentReceivedBy,
+        paymentTxnId:       o.paymentTxnId || '',
+        paymentNote:        o.paymentNote  || ''
+      })
+    });
+  } catch (e) { console.warn('Payment sync failed:', e.message); }
+
+  saveOrders(orders);
+  closePaymentConfirmModal();
+  showToast('💰 পেমেন্ট গৃহীত হিসেবে রেকর্ড করা হলো');
+  // Now proceed with the "completed" transition (skip the gate to avoid loop)
+  await updateStatus(orderId, 'completed', /*skipPhotoCheck=*/true, /*skipPaymentCheck=*/true);
+}
+
+// ── STATUS UPDATE ──
+async function updateStatus(orderId, newStatus, skipPhotoCheck, skipPaymentCheck){
+  const orders=getOrders();
+  const o=orders.find(x=>x.id===orderId);
+  if(!o)return;
+
+  // Intercept "pickup → washing" (when cloth is received) — require photos
+  if (!skipPhotoCheck && newStatus === 'washing' && o.status === 'pickup') {
+    openPickupPhotoModal(orderId, newStatus);
+    return;
+  }
+
+  // Intercept "→ completed" — require payment confirmation if not already paid
+  if (!skipPaymentCheck && newStatus === 'completed') {
+    const alreadyPaid = (o.paymentStatus === 'paid');
+    if (!alreadyPaid) {
+      openPaymentConfirmModal(orderId);
+      return;
+    }
+  }
+
+  const oldStatus=o.status;
+  o.status=newStatus;
+  o.statusHistory=o.statusHistory||[];
+  o.statusHistory.push({status:newStatus,time:new Date().toISOString(),by:currentStaff.name});
+
+  // Push to backend — use store-orders endpoint if this is a store order
+  const isStore = o.source === 'store';
+  const endpoint = isStore ? '/store-orders/' : '/orders/';
+  // Reverse-map staff workflow status → store-order status
+  let payloadStatus = newStatus;
+  if (isStore) {
+    const rev = { pending:'pending', pickup:'processing', washing:'processing', ready:'processing', delivered:'processing', completed:'delivered', cancelled:'cancelled' };
+    payloadStatus = rev[newStatus] || newStatus;
+  }
+  try {
+    await fetch(API_BASE + endpoint + orderId, {
+      method:'PUT',
+      headers: authHeaders(),
+      body: JSON.stringify({ status: payloadStatus, statusHistory: o.statusHistory })
+    });
+  } catch(e) { console.log('Status sync failed', e); }
+  saveOrders(orders);
+  
+  // Update performance when order completes
+  if(newStatus==='completed'){
+    const today=new Date().toISOString().split('T')[0];
+    if(!staffPerformance[currentStaff.name])staffPerformance[currentStaff.name]={completed:0,cancelled:0,earnings:0,rating:4.8};
+    staffPerformance[currentStaff.name].completed=(staffPerformance[currentStaff.name].completed||0)+1;
+    staffPerformance[currentStaff.name].earnings=(staffPerformance[currentStaff.name].earnings||0)+Math.round(o.amount*0.1); // 10% commission
+    
+    // Update today's attendance
+    if(staffAttendance[currentStaff.name]&&staffAttendance[currentStaff.name][today]){
+      staffAttendance[currentStaff.name][today].orders=(staffAttendance[currentStaff.name][today].orders||0)+1;
+      staffAttendance[currentStaff.name][today].earnings=(staffAttendance[currentStaff.name][today].earnings||0)+Math.round(o.amount*0.1);
+    }
+    savePerformance(staffPerformance);
+    saveAttendance(staffAttendance);
+  }
+  
+  const msgs={pickup:'✅ পিকআপ নিশ্চিত হয়েছে!',washing:'✅ কাপড় রিসিভ সম্পন্ন!',delivered:'🚚 ডেলিভারি শুরু হয়েছে!',completed:'🎉 ডেলিভারি কমপ্লিট! +আয়'};
+  showToast(msgs[newStatus]||'✅ স্ট্যাটাস আপডেট!');
+  if(currentOrderId===orderId)showDetail(orderId);
+  else renderHome();
+}
+
+// ── DETAIL VIEW ──
+function showDetail(orderId){
+  const orders=getOrders();
+  const o=orders.find(x=>x.id===orderId);
+  if(!o)return;
+  currentOrderId=orderId;
+  const ns=nextStatusFor(o);
+  const si=STATUS_STEPS.indexOf(o.status);
+  const stepsHTML=STATUS_STEPS.slice(0,5).map((s,i)=>`
+    <div class="ps-step ${i<si?'done':i===si?'current':''}">
+      <div class="ps-circle">${i<si?'✓':i+1}</div>
+      <div class="ps-label">${s}</div>
+    </div>`).join('');
+
+  document.getElementById('detail-content').innerHTML=`
+    <div class="dv-back" onclick="goBack()">← পিছনে যান</div>
+    <div class="dv-id">${o.id}</div>
+    <div class="dv-name">${o.name}</div>
+
+    <div class="progress-steps">${stepsHTML}</div>
+
+    <div class="dv-section">📋 অর্ডার তথ্য</div>
+    <div class="dv-row"><span class="dv-label">সার্ভিস</span><span class="dv-val">${o.svc}</span></div>
+    <div class="dv-row"><span class="dv-label">টাইম স্লট</span><span class="dv-val">${o.slot}</span></div>
+    <div class="dv-row"><span class="dv-label">তারিখ</span><span class="dv-val">${o.date||'আজ'}</span></div>
+    ${(() => {
+      const pay = o.paymentLabel || o.pay || '💵 ক্যাশ অন ডেলিভারি';
+      const ps  = o.paymentStatus || (o.payment ? '' : 'unpaid');
+      const psMap = { paid:{l:'✓ পরিশোধিত',c:'#065f46',bg:'#d1fae5'}, unpaid:{l:'COD — গ্রহণ করুন',c:'#92400e',bg:'#fef3c7'}, 'pending-verification':{l:'⏳ যাচাই বাকি',c:'#5b21b6',bg:'#ede9fe'} };
+      const tag = psMap[ps] ? `<span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:5px;color:${psMap[ps].c};background:${psMap[ps].bg};margin-left:6px">${psMap[ps].l}</span>` : '';
+      return `<div class="dv-row"><span class="dv-label">💳 পেমেন্ট</span><span class="dv-val">${pay}${tag}</span></div>`;
+    })()}
+
+    ${(() => {
+      // ── Service Item List ──
+      const items = extractStaffOrderItems(o);
+      if (!items.length) return '';
+      const svcL = { wash:'💧 ওয়াশ', dry:'💨 ড্রাই', iron:'👔 আয়রন', delivery:'🛵 ডেলিভারি' };
+      let rows = '';
+      items.forEach(it => {
+        const sub = (Number(it.qty)||0) * (Number(it.price)||0);
+        rows += `<tr style="border-bottom:1px solid var(--lgr)">
+          <td style="padding:8px 10px;font-size:12px">${it.name}</td>
+          <td style="padding:8px 10px;text-align:center;font-size:10px"><span style="background:#eff6ff;color:#1e40af;padding:2px 7px;border-radius:5px;font-weight:700">${svcL[it.svc]||it.svc||'—'}</span></td>
+          <td style="padding:8px 10px;text-align:center;font-weight:700;font-size:12px">${it.qty} পিস</td>
+          <td style="padding:8px 10px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:11px">৳${it.price}</td>
+          <td style="padding:8px 10px;text-align:right;font-family:'JetBrains Mono',monospace;font-weight:800;color:var(--g);font-size:12px">৳${sub}</td>
+        </tr>`;
+      });
+      return `
+      <div class="dv-section">🧺 সার্ভিস আইটেম তালিকা</div>
+      <div style="background:#fff;border:1px solid var(--bd);border-radius:11px;overflow:hidden;margin-bottom:14px">
+        <table style="width:100%;border-collapse:collapse;font-size:11px">
+          <thead><tr style="background:#f8fafc">
+            <th style="padding:8px 10px;text-align:left;font-size:10px;color:var(--gr);font-weight:700">আইটেম</th>
+            <th style="padding:8px 10px;text-align:center;font-size:10px;color:var(--gr);font-weight:700">সার্ভিস</th>
+            <th style="padding:8px 10px;text-align:center;font-size:10px;color:var(--gr);font-weight:700">পরিমাণ</th>
+            <th style="padding:8px 10px;text-align:right;font-size:10px;color:var(--gr);font-weight:700">মূল্য</th>
+            <th style="padding:8px 10px;text-align:right;font-size:10px;color:var(--gr);font-weight:700">মোট</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+    })()}
+
+    ${(() => {
+      // ── Bill breakdown ──
+      const bn = (n) => Number(n||0).toLocaleString('bn-BD');
+      const items = extractStaffOrderItems(o);
+      const itemsSum = items.reduce((s,it) => s + ((Number(it.qty)||0) * (Number(it.price)||0)), 0);
+      const orderSub = Number(o.subtotal) || itemsSum || 0;
+      const grand    = Number(o.amount) || 0;
+      const delFee   = Number(o.deliveryFee) || 0;
+      const zoneCh   = Number(o.zoneCharge) || 0;
+      const subPctN  = Number(o.subscriptionDiscountPct) || 0;
+      const tierPctN = Number(o.tierDiscountPct) || 0;
+      const couPctN  = Number(o.couponPct) || 0;
+      // Derive each discount stage (matches customer calcTotal flow)
+      let base = orderSub;
+      const subDisc   = subPctN  ? Math.round(base * subPctN  / 100) : 0; base -= subDisc;
+      const tierDisc  = tierPctN ? Math.round(base * tierPctN / 100) : 0; base -= tierDisc;
+      const couponDisc= couPctN  ? Math.round(base * couPctN  / 100) : 0;
+
+      const lines = [];
+      lines.push(`<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><span style="color:var(--gr)">🧾 সাব-টোটাল</span><span>৳${bn(orderSub)}</span></div>`);
+      if (delFee > 0) {
+        lines.push(`<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><span style="color:var(--gr)">🛵 ডেলিভারি ফি</span><span>+৳${bn(delFee)}</span></div>`);
+      } else if (o.freeDelivery && zoneCh > 0) {
+        lines.push(`<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><span style="color:var(--gr)">🛵 ডেলিভারি ফি</span><span><span style="text-decoration:line-through;opacity:.5">৳${bn(zoneCh)}</span> <span style="color:#059669;font-weight:700">ফ্রি</span></span></div>`);
+      }
+      if (couponDisc > 0 && o.coupon) {
+        lines.push(`<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px;color:#059669"><span>🎫 প্রোমো <span style="font-size:9.5px;background:#d1fae5;padding:1px 6px;border-radius:4px;margin-left:4px;color:#065f46;font-weight:700">${o.coupon} ${couPctN}%</span></span><span>-৳${bn(couponDisc)}</span></div>`);
+      }
+      if (tierDisc > 0 && o.tier) {
+        const tierEmoji = ({ silver:'🥈', gold:'🥇', platinum:'💎' })[o.tier] || '⭐';
+        const tierName  = ({ silver:'সিলভার', gold:'গোল্ড', platinum:'প্লাটিনাম' })[o.tier] || o.tier;
+        lines.push(`<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px;color:#7c3aed"><span>💎 মেম্বারশিপ ছাড় <span style="font-size:9.5px;background:#ede9fe;padding:1px 6px;border-radius:4px;margin-left:4px;color:#5b21b6;font-weight:700">${tierEmoji} ${tierName} ${tierPctN}%</span></span><span>-৳${bn(tierDisc)}</span></div>`);
+      }
+      if (subDisc > 0 && o.subscriptionPlan) {
+        lines.push(`<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px;color:#0369a1"><span>📦 সাবস্ক্রিপশন <span style="font-size:9.5px;background:#dbeafe;padding:1px 6px;border-radius:4px;margin-left:4px;color:#1e40af;font-weight:700">${o.subscriptionPlan} ${subPctN}%</span></span><span>-৳${bn(subDisc)}</span></div>`);
+      }
+      return `
+      <div class="dv-section">🧾 বিলের বিস্তারিত</div>
+      <div style="background:#f8fafc;border:1px solid var(--bd);border-radius:11px;padding:14px 16px;margin-bottom:14px">
+        ${lines.join('')}
+        <div style="display:flex;justify-content:space-between;font-size:14.5px;font-weight:900;border-top:1.5px solid var(--bd);padding-top:8px;margin-top:8px">
+          <span>💰 মোট পরিশোধযোগ্য</span>
+          <span style="color:var(--g);font-family:'JetBrains Mono',monospace">৳${bn(grand)}</span>
+        </div>
+      </div>`;
+    })()}
+
+    <div class="dv-section">👤 ক্লায়েন্ট তথ্য</div>
+    <div class="dv-row"><span class="dv-label">নাম</span><span class="dv-val">${o.name}</span></div>
+    <div class="dv-row"><span class="dv-label">মোবাইল</span><span class="dv-val" style="font-family:'JetBrains Mono',monospace">${o.phone}</span></div>
+    <div class="dv-row"><span class="dv-label">ঠিকানা</span><span class="dv-val">${o.addr}</span></div>
+    ${o.note?`<div class="dv-row"><span class="dv-label">নোট</span><span class="dv-val" style="color:#92400e">⚠️ ${o.note}</span></div>`:''}
+
+    ${(o.pickupPhotos||[]).length ? `
+      <div class="dv-section">📸 পিকআপ প্রমাণ ছবি (${o.pickupPhotos.length})</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">
+        ${o.pickupPhotos.map((p,i) => `
+          <div onclick="viewPhotoFullscreen('${o.id}',${i})" style="position:relative;border-radius:10px;overflow:hidden;border:2px solid var(--bd);aspect-ratio:1/1;cursor:pointer;background:var(--lgr)">
+            <img src="${p.img}" style="width:100%;height:100%;object-fit:cover" alt="proof ${i+1}">
+            <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.6);color:#fff;font-size:9px;padding:3px 6px;text-align:center;font-weight:700">${i+1}/${o.pickupPhotos.length}</div>
+          </div>
+        `).join('')}
+      </div>
+      ${o.pickupPhotos[0]?.note ? `<div style="background:#f8fafc;border-radius:8px;padding:8px 12px;font-size:11.5px;color:var(--gr);margin-bottom:10px;border-left:3px solid var(--p)">📝 ${o.pickupPhotos[0].note}</div>` : ''}
+      <button onclick="openPickupPhotoModal('${o.id}', null)" style="width:100%;background:#fff;border:1.5px dashed var(--bd);color:var(--gr);padding:10px;border-radius:11px;font-size:12px;font-weight:700;cursor:pointer;margin-bottom:10px;font-family:inherit">➕ আরো ছবি যোগ করুন</button>
+    ` : (o.status === 'pickup' || o.status === 'washing' || o.status === 'delivered' ? `
+      <div class="dv-section">📸 পিকআপ ছবি</div>
+      <button onclick="openPickupPhotoModal('${o.id}', null)" style="width:100%;background:linear-gradient(135deg,var(--o),var(--o2));color:#fff;border:none;padding:13px;border-radius:11px;font-size:13px;font-weight:900;cursor:pointer;margin-bottom:10px;box-shadow:0 4px 14px rgba(245,158,11,.32);font-family:inherit">📸 প্রমাণ ছবি যোগ করুন</button>
+    ` : '')}
+
+    <div class="dv-section">🗺️ নেভিগেশন ও যোগাযোগ</div>
+    <button class="dv-map-btn" onclick="openMap('${encodeURIComponent(o.addr)}','${o.phone}','${o.name}')">🗺️ গুগল ম্যাপে নেভিগেট করুন</button>
+    <button class="dv-wa-btn" onclick="whatsappClient('${o.phone}','${o.name}','${o.id}')">📲 WhatsApp করুন: ${o.phone}</button>
+
+    <div class="dv-section">⚡ স্ট্যাটাস আপডেট</div>
+    <div class="status-btns">
+      ${ns?`<button class="oc-btn ${ns.cls} status-btn-full" onclick="updateStatus('${o.id}','${ns.next}')" style="padding:14px;font-size:13px">${ns.icon} ${ns.label}</button>`:'<div style="background:#d1fae5;border-radius:10px;padding:14px;text-align:center;color:var(--gd);font-weight:800;font-size:14px;grid-column:1/-1">✅ ডেলিভারি সম্পন্ন হয়েছে!</div>'}
+      ${!['completed','cancelled'].includes(o.status)?`
+        <button class="oc-btn" style="background:var(--lgr);border:1.5px solid var(--bd);color:var(--gr);padding:10px" onclick="callClient('${o.phone}')">📞 কল করুন</button>
+        <button class="oc-btn" style="background:var(--rl);border:1.5px solid rgba(220,38,38,.2);color:var(--r);padding:10px" onclick="if(confirm('বাতিল করবেন?'))updateStatus('${o.id}','cancelled')">❌ বাতিল</button>`:''}
+    </div>`;
+
+  showView('detail');
+  document.getElementById('st-back').classList.add('show');
+}
+
+// ── VIEWS ──
+function showView(view){
+  ['home','detail','history','analytics','profile'].forEach(v=>{
+    const el=document.getElementById('view-'+v);
+    if(el)el.style.display=v===view?'':'none';
+  });
+  document.getElementById('staff-content').scrollTop=0;
+}
+
+function goBack(){
+  if(currentOrderId){
+    currentOrderId=null;
+    showView('home');
+    document.getElementById('st-back').classList.remove('show');
+    renderHome();
+  }
+}
+
+function switchTab(tab){
+  document.querySelectorAll('.tab-item').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  document.getElementById('st-back').classList.remove('show');
+  currentOrderId = null;
+  if (tab === 'home')      { showView('home');      renderHome(); }
+  else if (tab === 'history')   { showView('history');   renderHistory(); }
+  else if (tab === 'analytics') { showView('analytics'); renderAnalytics(); }
+  else if (tab === 'profile')   { showView('profile'); }
+}
+
+// ── HISTORY ──
+let historyFilter = 'all';
+function filterHistory(btn, f){
+  historyFilter = f;
+  document.querySelectorAll('.hist-fpill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderHistory();
+}
+
+function renderHistory(){
+  const myOrders = getMyOrders();
+  let done = myOrders.filter(o => ['completed','cancelled'].includes(o.status));
+  if (historyFilter !== 'all') done = done.filter(o => o.status === historyFilter);
+
+  // Sort newest first
+  done.sort((a,b) => new Date(b.updatedAt||b.createdAt||b.date||0) - new Date(a.updatedAt||a.createdAt||a.date||0));
+
+  const container = document.getElementById('history-list');
+  const countEl = document.getElementById('history-count');
+  if (countEl) countEl.textContent = done.length + ' টি';
+
+  if (!done.length) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-msg">কোনো ${historyFilter==='completed'?'সম্পন্ন':historyFilter==='cancelled'?'বাতিল':''} অর্ডার নেই</div><div class="empty-sub">নতুন অর্ডার এলে এখানে দেখা যাবে</div></div>`;
+    return;
+  }
+
+  const badge  = { completed:'bs-done', cancelled:'bs-cancel' };
+  const labels = { completed:'✅ সম্পন্ন', cancelled:'❌ বাতিল' };
+
+  // Group by date
+  const grouped = {};
+  done.forEach(o => {
+    const d = (o.updatedAt||o.createdAt||o.date||'').slice(0,10) || 'unknown';
+    (grouped[d] = grouped[d] || []).push(o);
+  });
+
+  const dateLabel = (d) => {
+    if (!d || d === 'unknown') return 'তারিখ নেই';
+    const date = new Date(d);
+    const today = new Date().toISOString().slice(0,10);
+    const yest = new Date(Date.now()-86400000).toISOString().slice(0,10);
+    if (d === today) return '📅 আজ';
+    if (d === yest)  return '📅 গতকাল';
+    return '📅 ' + date.toLocaleDateString('bn-BD', { day:'numeric', month:'short', year:'numeric' });
+  };
+
+  container.innerHTML = Object.keys(grouped).map(d => {
+    const earn = grouped[d].filter(o=>o.status==='completed').reduce((s,o)=>s+Math.round((Number(o.amount)||0)*0.1),0);
+    return `
+      <div style="margin-bottom:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding:0 4px">
+          <div style="font-size:11px;font-weight:800;color:var(--gr);letter-spacing:.3px">${dateLabel(d)}</div>
+          ${earn > 0 ? `<div style="font-size:10px;background:#d1fae5;color:var(--gd);padding:3px 8px;border-radius:50px;font-weight:800">+৳${earn} আয়</div>` : ''}
+        </div>
+        ${grouped[d].map(o => `
+          <div class="hist-card" onclick="showDetail('${o.id}')" style="cursor:pointer">
+            <div class="hc-top">
+              <span class="hc-id">${o.id}</span>
+              <span class="hc-amt">৳${o.amount||0}</span>
+            </div>
+            <div class="hc-name">${o.name}</div>
+            <div class="hc-meta" style="margin-bottom:6px">📍 ${(o.addr||'').slice(0,40)}${(o.addr||'').length>40?'…':''} · ⏰ ${o.slot||'—'}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span class="badge ${badge[o.status]||'bs-pending'}">${labels[o.status]||o.status}</span>
+              ${o.status==='completed' ? `<span style="font-size:10px;color:var(--gd);font-weight:700">+৳${Math.round((Number(o.amount)||0)*0.1)} কমিশন</span>` : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }).join('');
+}
+
+// ── ANALYTICS ──
+function renderAnalytics(){
+  if (!currentStaff) return;
+  const name   = currentStaff.name;
+  const myOrders = getMyOrders();
+  const today  = new Date().toISOString().slice(0,10);
+  const set = (id,v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+
+  // Today
+  const todayDone = myOrders.filter(o => o.status === 'completed' && (o.date || (o.updatedAt||o.createdAt||'').slice(0,10)) === today);
+  const todayEarn = todayDone.reduce((s,o) => s + Math.round((Number(o.amount)||0) * 0.1), 0);
+  set('ana-today-orders', todayDone.length);
+  set('ana-today-earn',   '৳' + todayEarn.toLocaleString('bn'));
+
+  // Success rate
+  const totalDone = myOrders.filter(o => o.status === 'completed').length;
+  const totalCancel = myOrders.filter(o => o.status === 'cancelled').length;
+  const closed = totalDone + totalCancel;
+  const successRate = closed ? Math.round((totalDone / closed) * 100) : 100;
+  set('ana-success', successRate + '%');
+
+  // Weekly chart (7 days)
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 86400000);
+    const dStr = d.toISOString().slice(0,10);
+    const cnt = myOrders.filter(o => o.status === 'completed' && ((o.date || (o.updatedAt||o.createdAt||'').slice(0,10)) === dStr)).length;
+    days.push({ d, dStr, cnt, label: d.toLocaleDateString('bn-BD', { weekday:'short' }) });
+  }
+  const maxCnt = Math.max(1, ...days.map(d => d.cnt));
+  const chartEl  = document.getElementById('ana-week-chart');
+  const labelsEl = document.getElementById('ana-week-labels');
+  if (chartEl) {
+    chartEl.innerHTML = days.map(d => {
+      const h = Math.max(8, (d.cnt / maxCnt) * 100);
+      const isToday = d.dStr === today;
+      return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px">
+        <div style="font-size:10px;font-weight:800;color:${isToday?'var(--p)':'var(--gr)'}">${d.cnt}</div>
+        <div style="width:100%;height:${h}%;background:${isToday?'linear-gradient(180deg,var(--pl),var(--p))':'linear-gradient(180deg,#cbd5e1,#94a3b8)'};border-radius:6px 6px 2px 2px;min-height:8px;transition:all .3s var(--ease)"></div>
+      </div>`;
+    }).join('');
+  }
+  if (labelsEl) {
+    labelsEl.innerHTML = days.map(d => {
+      const isToday = d.dStr === today;
+      return `<div style="flex:1;text-align:center;font-size:9.5px;font-weight:${isToday?'900':'700'};color:${isToday?'var(--p)':'var(--gr)'}">${d.label}</div>`;
+    }).join('');
+  }
+  set('ana-week-total', 'মোট: ' + days.reduce((s,d)=>s+d.cnt,0));
+
+  // Performance metrics
+  const perf = staffPerformance[name] || { completed: totalDone, earnings: 0, rating: 4.8 };
+  set('ana-total-done', perf.completed || totalDone);
+  const totalEarn = myOrders.filter(o=>o.status==='completed').reduce((s,o)=>s+Math.round((Number(o.amount)||0)*0.1),0);
+  set('ana-total-earn', '৳' + totalEarn.toLocaleString('bn'));
+  set('ana-rating',     (perf.rating || 4.8).toFixed(1) + ' ★');
+
+  // Average delivery time (from statusHistory)
+  let totalMin = 0, count = 0;
+  myOrders.forEach(o => {
+    if (o.status !== 'completed' || !Array.isArray(o.statusHistory) || o.statusHistory.length < 2) return;
+    const first = new Date(o.statusHistory[0].time);
+    const last  = new Date(o.statusHistory[o.statusHistory.length - 1].time);
+    const mins = (last - first) / 60000;
+    if (mins > 0 && mins < 60 * 24 * 7) { totalMin += mins; count++; }
+  });
+  set('ana-avg-time', count ? Math.round(totalMin/count) + ' মি.' : '— মি.');
+
+  // Order breakdown by status
+  const statusCount = { pending:0, pickup:0, washing:0, delivered:0, completed:0, cancelled:0 };
+  myOrders.forEach(o => { if (statusCount[o.status] !== undefined) statusCount[o.status]++; });
+  const breakdownItems = [
+    { k:'pending',   l:'⏳ পেন্ডিং',   c:'#94a3b8' },
+    { k:'pickup',    l:'🏍️ পিকআপ',    c:'#3b82f6' },
+    { k:'washing',   l:'🧺 ওয়াশিং',  c:'#06b6d4' },
+    { k:'delivered', l:'🚚 ডেলিভারি', c:'#f59e0b' },
+    { k:'completed', l:'✅ সম্পন্ন',  c:'#10b981' },
+    { k:'cancelled', l:'❌ বাতিল',    c:'#ef4444' }
+  ];
+  const totalAll = Math.max(1, myOrders.length);
+  const bdEl = document.getElementById('ana-breakdown');
+  if (bdEl) {
+    bdEl.innerHTML = breakdownItems.map(item => {
+      const cnt = statusCount[item.k];
+      const pct = Math.round((cnt / totalAll) * 100);
+      return `<div style="margin-bottom:10px;display:flex;align-items:center;gap:10px">
+        <div style="font-size:11px;font-weight:700;min-width:90px;color:${item.c}">${item.l}</div>
+        <div style="flex:1;height:8px;background:var(--lgr);border-radius:4px;overflow:hidden">
+          <div style="height:100%;width:${pct}%;background:${item.c};border-radius:4px;transition:width .4s ease"></div>
+        </div>
+        <div style="font-size:11px;font-weight:800;min-width:46px;text-align:right;color:var(--gr)">${cnt} (${pct}%)</div>
+      </div>`;
+    }).join('');
+  }
+
+  // Recent activity (last 5 status changes)
+  const activity = [];
+  myOrders.forEach(o => {
+    if (Array.isArray(o.statusHistory)) {
+      o.statusHistory.forEach(h => activity.push({ ...h, orderId: o.id, customerName: o.name }));
+    }
+  });
+  activity.sort((a,b) => new Date(b.time) - new Date(a.time));
+  const recent = activity.slice(0, 6);
+  const actEl = document.getElementById('ana-activity');
+  if (actEl) {
+    if (!recent.length) {
+      actEl.innerHTML = '<div style="text-align:center;padding:14px;color:var(--gr);font-size:12px">কোনো কার্যকলাপ নেই</div>';
+    } else {
+      const statusIcons = { pending:'⏳', pickup:'🏍️', washing:'🧺', delivered:'🚚', completed:'✅', cancelled:'❌' };
+      actEl.innerHTML = recent.map((a, i) => {
+        const time = new Date(a.time);
+        const timeStr = time.toLocaleString('bn-BD', { hour:'2-digit', minute:'2-digit', day:'numeric', month:'short' });
+        return `<div style="display:flex;gap:11px;padding:9px 0;${i?'border-top:1px dashed var(--lgr)':''}">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--lgr);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">${statusIcons[a.status]||'📋'}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:12.5px;font-weight:800;color:var(--txt2)">${a.status} — ${a.customerName||'—'}</div>
+            <div style="font-size:10px;color:var(--gr);margin-top:2px">অর্ডার: ${a.orderId} · ${timeStr}</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+  }
+}
+
+// ── MAP ──
+function openMap(addrEncoded,phone,name){
+  mapAddr=decodeURIComponent(addrEncoded);
+  mapPhone=phone||'';
+  const gmapEmbed=`https://www.google.com/maps/embed/v1/search?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3sno&q=${addrEncoded}`;
+  document.getElementById('map-iframe').src=gmapEmbed;
+  document.getElementById('map-modal').classList.add('open');
+}
+function closeMapModal(){
+  document.getElementById('map-modal').classList.remove('open');
+  document.getElementById('map-iframe').src='about:blank';
+}
+function openExternalMap(){
+  window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapAddr)}`,'_blank');
+}
+function waContact(){
+  const msg=`আমি ধোলাই স্টাফ ${currentStaff.name}। আপনার অর্ডার ডেলিভারির জন্য যাচ্ছি। ঠিকানা: ${mapAddr}`;
+  window.open(`https://wa.me/${mapPhone.replace(/^0/,'880')}?text=${encodeURIComponent(msg)}`,'_blank');
+  closeMapModal();
+}
+function callClient(phone){
+  window.location.href='tel:'+phone;
+}
+function whatsappClient(phone,name,orderId){
+  mapPhone=phone;
+  const msg=`আমি ধোলাই থেকে ${currentStaff.name} বলছি। অর্ডার ${orderId} সম্পর্কে যোগাযোগ করছি।`;
+  window.open(`https://wa.me/${phone.replace(/^0/,'880')}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+// ── PHOTO LIGHTBOX ──
+function viewPhotoFullscreen(orderId, idx) {
+  const o = getOrders().find(x => x.id === orderId);
+  if (!o || !o.pickupPhotos || !o.pickupPhotos[idx]) return;
+  let curIdx = idx;
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:99999;display:flex;align-items:center;justify-content:center;animation:fadeIn .2s ease';
+  const render = () => {
+    const p = o.pickupPhotos[curIdx];
+    overlay.innerHTML = `
+      <button onclick="this.closest('div[style*=\\\"99999\\\"]').remove()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,.18);color:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer;z-index:2">✕</button>
+      <div style="position:absolute;top:14px;left:14px;background:rgba(0,0,0,.6);color:#fff;padding:6px 14px;border-radius:50px;font-size:12px;font-weight:700;z-index:2">📸 ${curIdx+1} / ${o.pickupPhotos.length}</div>
+      <img src="${p.img}" style="max-width:96%;max-height:88%;object-fit:contain;border-radius:8px">
+      ${o.pickupPhotos.length > 1 ? `
+        <button onclick="this.dataset.dir='prev';this.closest('div[style*=\\\"99999\\\"]').dispatchEvent(new CustomEvent('nav',{detail:'prev'}))" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.18);color:#fff;border:none;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer">‹</button>
+        <button onclick="this.dataset.dir='next';this.closest('div[style*=\\\"99999\\\"]').dispatchEvent(new CustomEvent('nav',{detail:'next'}))" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.18);color:#fff;border:none;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer">›</button>
+      ` : ''}
+      ${p.by ? `<div style="position:absolute;bottom:18px;left:14px;right:14px;background:rgba(0,0,0,.65);color:#fff;padding:10px 14px;border-radius:11px;font-size:12px;text-align:center">👤 ${p.by}${p.at?' · '+new Date(p.at).toLocaleString('bn-BD',{dateStyle:'short',timeStyle:'short'}):''}</div>` : ''}
+    `;
+  };
+  overlay.addEventListener('nav', e => {
+    if (e.detail === 'prev') curIdx = (curIdx - 1 + o.pickupPhotos.length) % o.pickupPhotos.length;
+    if (e.detail === 'next') curIdx = (curIdx + 1) % o.pickupPhotos.length;
+    render();
+  });
+  render();
+  document.body.appendChild(overlay);
+}
+
+// ── TOAST ──
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ── ANALYTICS & PERFORMANCE ──
+function getStaffStats(staffName){
+  const perf=staffPerformance[staffName]||{completed:0,cancelled:0,earnings:0,rating:4.8};
+  const today=new Date().toISOString().split('T')[0];
+  const att=staffAttendance[staffName]||{};
+  const todayAtt=att[today]||{orders:0,earnings:0,checkin:null,checkout:null};
+  return {perf,todayAtt,att};
+}
+
+function calculateStaffEarnings(staffName){
+  const stats=getStaffStats(staffName);
+  return stats.perf.earnings||0;
+}
+
+function getTodayStats(){
+  if(!currentStaff)return{orders:0,earnings:0};
+  const today=new Date().toISOString().split('T')[0];
+  const att=staffAttendance[currentStaff.name]||{};
+  return att[today]||{orders:0,earnings:0,checkin:null,checkout:null};
+}
+
+function checkoutStaff(){
+  const today=new Date().toISOString().split('T')[0];
+  if(!staffAttendance[currentStaff.name])staffAttendance[currentStaff.name]={};
+  if(!staffAttendance[currentStaff.name][today])return showToast('❌ চেক-ইন করা হয়নি');
+  staffAttendance[currentStaff.name][today].checkout=new Date().toISOString();
+  saveAttendance(staffAttendance);
+  showToast('✅ চেক-আউট সফল হয়েছে');
+}
+
+// ── INIT ──
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMapModal()});
+</script>
+</body>
+</html>

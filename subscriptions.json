@@ -1,0 +1,107 @@
+{
+  "packages": [
+    {
+      "id": "basic",
+      "name": "বেসিক",
+      "icon": "🥇",
+      "price": 999,
+      "color": "#0369a1",
+      "features": ["সীমাহীন অর্ডার", "অগ্রাধিকার সহায়তা", "মাসিক রিপোর্ট", "বোনাস পয়েন্ট"],
+      "discount": 5,
+      "description": "ছোট ব্যবসার জন্য আদর্শ"
+    },
+    {
+      "id": "standard",
+      "name": "স্ট্যান্ডার্ড",
+      "icon": "⭐",
+      "price": 1799,
+      "color": "#f59e0b",
+      "features": ["সীমাহীন অর্ডার", "অগ্রাধিকার সহায়তা", "সাপ্তাহিক রিপোর্ট", "বর্ধিত বোনাস পয়েন্ট", "API অ্যাক্সেস"],
+      "discount": 10,
+      "description": "মাঝারি ব্যবসার জন্য সেরা"
+    },
+    {
+      "id": "premium",
+      "name": "প্রিমিয়াম",
+      "icon": "💎",
+      "price": 2999,
+      "color": "#7c3aed",
+      "features": ["সীমাহীন অর্ডার", "প্রিমিয়াম সহায়তা", "দৈনিক রিপোর্ট", "সর্বোচ্চ বোনাস পয়েন্ট", "API অ্যাক্সেস + ডেডিকেটেড সাপোর্ট"],
+      "discount": 15,
+      "description": "এন্টারপ্রাইজ সমাধান"
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "SUB-001",
+      "customerId": "CUST-001",
+      "name": "করিম হোসেন",
+      "phone": "01711100001",
+      "email": "karim@email.com",
+      "package": "standard",
+      "price": 1799,
+      "startDate": "2026-03-01",
+      "renewalDate": "2026-05-01",
+      "status": "active",
+      "paymentMethod": "bkash",
+      "totalOrders": 45,
+      "usedOrders": 32,
+      "monthlyUsage": 71,
+      "estimatedUsage": 89,
+      "orderHistory": [
+        {"date": "2026-04-20", "items": 3, "amount": 450},
+        {"date": "2026-04-18", "items": 2, "amount": 300},
+        {"date": "2026-04-15", "items": 5, "amount": 750}
+      ],
+      "autoRenewal": true,
+      "createdAt": "2026-03-01T10:00:00Z"
+    },
+    {
+      "id": "SUB-002",
+      "customerId": "CUST-002",
+      "name": "সুমনা আক্তার",
+      "phone": "01722200002",
+      "email": "sumona@email.com",
+      "package": "basic",
+      "price": 999,
+      "startDate": "2026-03-15",
+      "renewalDate": "2026-04-15",
+      "status": "renewal_needed",
+      "paymentMethod": "card",
+      "totalOrders": 20,
+      "usedOrders": 18,
+      "monthlyUsage": 90,
+      "estimatedUsage": 95,
+      "orderHistory": [
+        {"date": "2026-04-19", "items": 2, "amount": 280},
+        {"date": "2026-04-10", "items": 3, "amount": 420}
+      ],
+      "autoRenewal": false,
+      "createdAt": "2026-03-15T14:30:00Z"
+    },
+    {
+      "id": "SUB-003",
+      "customerId": "CUST-003",
+      "name": "জামাল উদ্দিন",
+      "phone": "01733300003",
+      "email": "jamal@email.com",
+      "package": "premium",
+      "price": 2999,
+      "startDate": "2026-02-01",
+      "renewalDate": "2026-05-01",
+      "status": "active",
+      "paymentMethod": "rocket",
+      "totalOrders": 120,
+      "usedOrders": 95,
+      "monthlyUsage": 79,
+      "estimatedUsage": 92,
+      "orderHistory": [
+        {"date": "2026-04-21", "items": 8, "amount": 1200},
+        {"date": "2026-04-19", "items": 6, "amount": 850},
+        {"date": "2026-04-15", "items": 5, "amount": 750}
+      ],
+      "autoRenewal": true,
+      "createdAt": "2026-02-01T09:15:00Z"
+    }
+  ]
+}

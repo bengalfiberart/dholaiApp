@@ -1,0 +1,12 @@
+{
+  "pointsPer100": 10,
+  "joinBonus": 50,
+  "referralBonus": 100,
+  "birthdayBonus": 50,
+  "pointExpiry": 365,
+  "redemptionValue": 100,
+  "minRedemption": 100,
+  "maxMonthly": 5000,
+  "processingTime": 24,
+  "redemptionMethod": "ক্যাশব্যাক"
+}

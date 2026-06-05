@@ -1,0 +1,7 @@
+{
+  "referrerBonus": 100,
+  "newUserBonus": 100,
+  "minOrderAmount": 200,
+  "bonusParts": 4,
+  "bonusExpiryDays": 90
+}

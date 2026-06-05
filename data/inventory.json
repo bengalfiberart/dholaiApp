@@ -1,0 +1,72 @@
+[
+  {
+    "id": "bag-small",
+    "em": "🛍️",
+    "nm": "লন্ড্রি ব্যাগ (ছোট)",
+    "cnt": 450,
+    "minStock": 100,
+    "unit": "পিস",
+    "supplier": "ABC Supplies",
+    "lastUpdate": "2026-05-18T00:00:00.000Z"
+  },
+  {
+    "id": "bag-large",
+    "em": "🛍️",
+    "nm": "লন্ড্রি ব্যাগ (বড়)",
+    "cnt": 89,
+    "minStock": 100,
+    "unit": "পিস",
+    "supplier": "ABC Supplies",
+    "lastUpdate": "2026-05-18T00:00:00.000Z"
+  },
+  {
+    "id": "labels",
+    "em": "🏷️",
+    "nm": "ইনভয়েস লেবেল",
+    "cnt": 1200,
+    "minStock": 200,
+    "unit": "পিস",
+    "supplier": "Print House",
+    "lastUpdate": "2026-05-18T00:00:00.000Z"
+  },
+  {
+    "id": "stickers",
+    "em": "🧷",
+    "nm": "ট্যাগ স্টিকার",
+    "cnt": 340,
+    "minStock": 200,
+    "unit": "পিস",
+    "supplier": "Print House",
+    "lastUpdate": "2026-05-18T00:00:00.000Z"
+  },
+  {
+    "id": "hangers",
+    "em": "🪝",
+    "nm": "হ্যাঙ্গার (প্লাস্টিক)",
+    "cnt": 55,
+    "minStock": 100,
+    "unit": "পিস",
+    "supplier": "Plastic Co",
+    "lastUpdate": "2026-05-18T00:00:00.000Z"
+  },
+  {
+    "id": "detergent",
+    "em": "🧴",
+    "nm": "ডিটারজেন্ট",
+    "cnt": 48,
+    "minStock": 20,
+    "unit": "কেজি",
+    "supplier": "Clean Corp",
+    "lastUpdate": "2026-05-18T00:00:00.000Z"
+  },
+  {
+    "id": "boxes",
+    "em": "📦",
+    "nm": "পার্সেল বক্স",
+    "cnt": 89,
+    "minStock": 50,
+    "unit": "পিস",
+    "supplier": "Box Makers",
+    "lastUpdate": "2026-05-18T00:00:00.000Z"
+  }
+]

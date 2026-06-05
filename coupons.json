@@ -1,0 +1,92 @@
+[
+  {
+    "code": "TEST21",
+    "pct": 25,
+    "desc": "Test Discount",
+    "usage": 0,
+    "max": null,
+    "active": true,
+    "expires": "2026-04-30"
+  },
+  {
+    "code": "WIN25",
+    "pct": 25,
+    "desc": "Winter Discount",
+    "usage": 0,
+    "max": null,
+    "active": true,
+    "expires": "2026-12-31"
+  },
+  {
+    "code": "TEST",
+    "pct": 50,
+    "desc": "Testing discount",
+    "usage": 0,
+    "max": null,
+    "active": false,
+    "expires": "2026-04-30"
+  },
+  {
+    "code": "MORNING",
+    "pct": 10,
+    "desc": "07am to 10am",
+    "usage": 0,
+    "max": 10,
+    "active": false,
+    "expires": "2026-04-30"
+  },
+  {
+    "code": "FRIDAY20",
+    "pct": 20,
+    "desc": "প্রতি শুক্রবার",
+    "usage": 42,
+    "max": 100,
+    "active": true,
+    "expires": "2026-12-31"
+  },
+  {
+    "code": "FIRST35",
+    "pct": 35,
+    "desc": "প্রথম অর্ডার",
+    "usage": 28,
+    "max": 50,
+    "active": true,
+    "expires": "2026-12-31"
+  },
+  {
+    "code": "EID30",
+    "pct": 30,
+    "desc": "ঈদ স্পেশাল",
+    "usage": 0,
+    "max": 200,
+    "active": false,
+    "expires": "2026-06-30"
+  },
+  {
+    "code": "NIGHT15",
+    "pct": 15,
+    "desc": "রাত ৮–১১টা",
+    "usage": 35,
+    "max": null,
+    "active": false,
+    "expires": "2026-12-31"
+  },
+  {
+    "code": "MONSOON25",
+    "pct": 25,
+    "desc": "বর্ষাকালীন",
+    "usage": 18,
+    "max": null,
+    "active": false,
+    "expires": "2026-08-31"
+  },
+  {
+    "code": "SUMMER10",
+    "pct": 10,
+    "desc": "গ্রীষ্মকালীন",
+    "usage": 25,
+    "max": null,
+    "active": false,
+    "expires": "2026-05-31"
+  }
+]
